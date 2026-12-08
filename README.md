@@ -61,11 +61,12 @@ The video paths are configured in `hugo.yaml` (`demoVideo` and `demoPoster`).
 The overview is the [75-second tour](demos/overview/README.md) of Runyte 0.5.0:
 a multi-cursor rename, a PDF opened from the explorer, six panes rearranged with
 Alt-drag and Shift-Alt-drag, floating panes, the Navigator, the Finder, and
-Claude Code and Codex talking through `:agent-channel`. The homepage hero and
-the demo overlay use one file. The homepage still is the frame at two seconds,
-where the homepage starts the video, so replace both together.
-The editor README uses a GitHub attachment of the same edit, encoded below
-GitHub's 10 MB limit;
+Claude Code and Codex talking through `:agent-channel`. The homepage hero, the
+demo overlay, and the editor README all use this one video. The homepage still
+is the frame at two seconds, where the homepage starts the video, so replace
+both together.
+The editor README uses a separate GitHub attachment of the same file, which
+must stay below GitHub's 10 MB limit;
 [LONG-DEMO.md](demos/editor-workflow/LONG-DEMO.md#website-and-editor-readme)
 describes the upload, and `demos/overview/reviewed-take.json` records the
 current URL.

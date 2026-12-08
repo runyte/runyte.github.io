@@ -1,8 +1,8 @@
 # Overview tour
 
 `static/videos/runyte-demo.mp4` is 74.7 seconds, 1920 × 1080, 60 fps,
-H.264/yuv420p, and silent. The homepage hero and the demo overlay use it. The
-editor README embeds a smaller encode of the same edit as a GitHub attachment.
+H.264/yuv420p, and silent. The homepage hero, the demo overlay, and the editor
+README all use it. The README embeds a GitHub attachment of the same file.
 
 | Time | Scene |
 | --- | --- |
