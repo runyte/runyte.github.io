@@ -1,8 +1,9 @@
 # Desktop release demo
 
-`static/videos/runyte-demo.mp4` is 55.2 seconds, 2560 × 1380, 30 fps,
-H.264/yuv420p, silent, and ends with a 1.5-second fade to black. The homepage
-hero, the demo overlay, and the editor README all use it.
+This was the overview until the [0.5.0 tour](../overview/README.md) replaced it;
+the video is in the history of `static/videos/runyte-demo.mp4`. It is 55.2
+seconds, 2560 × 1380, 30 fps, H.264/yuv420p, silent, and ends with a 1.5-second
+fade to black.
 
 It joins two captures of the real native window on the `dark` theme. Both work
 in a private clone of the Runyte repository at `51349bb2`, the revision the

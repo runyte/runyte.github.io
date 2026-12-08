@@ -128,8 +128,8 @@
 }
 .win__screen {
   position: relative;
-  aspect-ratio: 2560 / 1380;
-  background: #0b1c26;
+  aspect-ratio: 16 / 9;
+  background: #05080c;
 }
 .win__screen img,
 .win__screen video {
@@ -205,7 +205,7 @@
     padding: 76px 1.25rem 96px;
   }
   .fx .win {
-    width: min(100%, calc((100vh - 172px - 38px) * 1.855));
+    width: min(100%, calc((100vh - 172px - 38px) * 1.7778));
     transform: translateY(calc(var(--win-y, 46) * 1vh)) scale(var(--win-s, 0.62));
     transform-origin: center center;
     will-change: transform;

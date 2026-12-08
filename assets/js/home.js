@@ -44,10 +44,10 @@
     set("--swap", swap);
     set("--lit", grow);
 
-    // The still in the terminal frame is the video's first frame, so start there.
+    // The still in the terminal frame is the video at two seconds, after its title, so start there.
     const playing = p > 0.42 ? "yes" : "no";
     if (playing === "yes" && hero.dataset.playing !== "yes" && video.readyState)
-      video.currentTime = 0;
+      video.currentTime = 2;
     hero.dataset.playing = playing;
     sync();
   };
