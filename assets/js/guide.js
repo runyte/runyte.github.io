@@ -29,6 +29,8 @@
   const narrow = matchMedia("(max-width: 760px)");
   const setContents = () => {
     contents.open = !narrow.matches;
+    // On wide screens the contents stay open, so their summary takes no focus.
+    contents.querySelector(":scope > summary").tabIndex = narrow.matches ? 0 : -1;
   };
   setContents();
   narrow.addEventListener("change", setContents);

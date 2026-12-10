@@ -734,6 +734,53 @@ summary {
   color: var(--heading);
   background: var(--surface-2);
 }
+.guide-toc-chapter > summary {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  cursor: pointer;
+}
+.guide-toc-chapter > summary::-webkit-details-marker {
+  display: none;
+}
+.guide-toc-chapter > summary::before {
+  content: "";
+  flex: none;
+  width: 0.4rem;
+  height: 0.4rem;
+  /* With its margins the fold target is 1.5rem (24 px) wide. */
+  margin: 0 0.6rem 0 0.5rem;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  transform: rotate(-45deg);
+  transition: transform 0.15s;
+}
+.guide-toc-chapter[open] > summary::before {
+  transform: rotate(45deg);
+}
+.guide-toc-chapter > summary:hover::before {
+  border-color: var(--heading);
+}
+.guide-toc-chapter > summary > a {
+  flex: 1;
+  color: var(--fg);
+}
+.guide-toc > ol > li > a {
+  margin-left: 1.5rem;
+}
+.guide-toc-chapter > ol {
+  margin-left: 0.6rem;
+}
+@media (min-width: 761px) {
+  /* The contents only fold away on narrow screens. */
+  .guide-contents > summary {
+    list-style: none;
+    pointer-events: none;
+  }
+  .guide-contents > summary::-webkit-details-marker {
+    display: none;
+  }
+}
 .guide-reading {
   overflow: auto;
   padding: 2.5rem clamp(1rem, 4vw, 4rem);

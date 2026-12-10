@@ -203,17 +203,17 @@ const base = process.env.BASE_URL || "http://127.0.0.1:1313";
     await page.goto(`${base}/docs/user-guide/`);
     await page
       .locator(
-        '.guide-toc a[href="/docs/user-guide/feature-reference/workspaces-and-modes/"]',
+        '.guide-toc a[href="/docs/user-guide/workspaces-and-persistent-sessions/"]',
       )
       .click();
-    await page.waitForURL("**/feature-reference/workspaces-and-modes/");
+    await page.waitForURL("**/workspaces-and-persistent-sessions/");
     assert.equal(
       await page.locator(".guide-toc [aria-current=page]").textContent(),
-      "Workspaces and modes",
+      "Workspaces and persistent sessions",
     );
     assert.equal(
       await page.locator(".guide-reading h1").textContent(),
-      "Workspaces and modes",
+      "Workspaces and persistent sessions",
     );
     assert.equal(
       await page.locator(".guide-reading #syntax-highlighting").count(),
@@ -234,14 +234,14 @@ const base = process.env.BASE_URL || "http://127.0.0.1:1313";
       node.scrollTop = 0;
     });
     await page.screenshot({ path: "/tmp/runyte-guide-desktop.png" });
-    await page.goto(`${base}/docs/user-guide/#terminals-1`);
-    await page.waitForURL("**/key-bindings/terminals-1/#terminals-1");
+    await page.goto(`${base}/docs/user-guide/#windows-support`);
+    await page.waitForURL("**/install-and-run/windows-support/#windows-support");
     assert.equal(
       await page.locator(".guide-reading h1").textContent(),
-      "Terminals",
+      "Windows support",
     );
     await page.goBack();
-    await page.waitForURL("**/feature-reference/workspaces-and-modes/");
+    await page.waitForURL("**/workspaces-and-persistent-sessions/");
 
     await home();
     await page.screenshot({ path: "/tmp/runyte-home-desktop.png" });
@@ -277,7 +277,10 @@ const base = process.env.BASE_URL || "http://127.0.0.1:1313";
       await page.locator(".guide-contents").getAttribute("open"),
       null,
     );
-    await page.locator(".guide-contents summary").click();
+    await page.locator(".guide-contents > summary").click();
+    await page
+      .locator('.guide-toc-chapter:has(a[href="/docs/user-guide/install-and-run/"]) > summary')
+      .click({ position: { x: 6, y: 10 } });
     await page
       .locator(
         '.guide-toc a[href="/docs/user-guide/install-and-run/windows-support/"]',
