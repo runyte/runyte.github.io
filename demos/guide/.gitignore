@@ -1,0 +1,8 @@
+# Recordings, frames and encodes are scratch; the clips live in static/videos/guide/.
+takes/
+out/
+__pycache__/
+*.mkv
+*.png
+/*.json
+!/reviewed-take.json

@@ -1,0 +1,43 @@
+{
+  "runyte_version": "0.5.0",
+  "edition": "terminal",
+  "binary": "runyte-terminal-v0.5.0-x86_64-unknown-linux-gnu.tar.xz",
+  "binary_sha256": "c50c306d1ebb6ee57404171cfee32e932afbd621dd555fd4d291e207487dfc30",
+  "theme": "neobones-dark",
+  "geometry": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "terminal": [
+    80,
+    22
+  ],
+  "recorded": "2026-12-10",
+  "media": {
+    "browse-poster.webp": "e15c06d7b2cd63840342fb98f51b28bc7ed721eb2ad6f035bca88ba77813dfd7",
+    "browse.mp4": "58b0e21edffb4f7988a637461141fbdd2feed75f9499aa53cb29e3856fe459df",
+    "help-poster.webp": "59d20c10763831e242ac4b8357e8c1cc5703ac35cce00007ce03d8065761a5b0",
+    "help.mp4": "5cb7ffc6df203a00d7f726b0f496279c473a3a5ea3237383e1a3e621009fea96",
+    "open-explorer-poster.webp": "b14d1a7fc9a1767a5bb54b62be4262c4743d250d8326a438d12b211de75a2c06",
+    "open-explorer.mp4": "36e69723ecff4a2f1f5624b65c100b71b4d59c48b97e2e6d9cf280ca4044c6a8",
+    "open-finder-poster.webp": "f5db56ceb63cf7a046eee04abd430fa0c728b167e7cf2573c8e2bd3393213cc3",
+    "open-finder.mp4": "f83daf097583d48e86d54b0603874e3ec121704e91848e2bd7984d3e5a92888e",
+    "open-path-poster.webp": "ac3244c56512cf6093e0b238c7fbb62b6454c01684706bcb2bfe7b88aba65967",
+    "open-path.mp4": "4f201e30c730039e9b9f4d09f76e450a5dc8b5e63aa0ebea8ba5b03fa806a865",
+    "select-lines-poster.webp": "af849131a23836c4a1c8f0112c0843a4e2ae9ce463f245c2b8b0ee4b4b69f9a5",
+    "select-lines.mp4": "257257ba17df8bacd03ec6118405b961c416749a8b9ee9b198aca3b7bbdbd9d1",
+    "select-search-poster.webp": "65532d5ae0d00efa9b3cc8667381b541bc485bcd1fd71caac9bd98879c7472fc",
+    "select-search.mp4": "5dca5d51553ec181ce60d53edf13fc7781072485c63959daed5a58e3e0e4d9d0",
+    "select-word-poster.webp": "98052c1f038a2823bb23d60e1731efa2f2f37203324d33d64ecdd0ca8e66745f",
+    "select-word.mp4": "fa8f0df4b20127eae0064ae64dec15ffecd66739c23198687ea6882cddec7a2c",
+    "split-poster.webp": "c9ad02f9d628128a84e52567828dddf3d3839339e55fffddafe6b075d2a26e99",
+    "split.mp4": "91ae082b162b8ee6aa978b482c55924b105268b3e057319c881ade07560b8640",
+    "start-poster.webp": "e3dd1b5dc6c31ddb63a57a478d9c1f0f193723cae0720a8dccbe59f7ab5756f6",
+    "start.mp4": "09ae64a3f433aaaeb781aef2ac6dcb654623f58d86986433b56531d207996357",
+    "terminal-poster.webp": "f732da88e8668e9b48d397630b0c82bfbcf02cb975b8985d55e449fb57e7ae91",
+    "terminal.mp4": "e2880b6adb58032ef65bfd400351453b49a095778473cc2536de480bd0725611",
+    "type-text-poster.webp": "e3879c1993ef63433801780e30cc688d3d7c166b62bc9206a530d120c752321d",
+    "type-text.mp4": "918d5de8d0e404c93321794cbbb57d98ebfd20bd7af68eab5a408a48bcf82e8d"
+  }
+}

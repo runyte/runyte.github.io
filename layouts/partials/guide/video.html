@@ -1,0 +1,9 @@
+{{- $url := partialCached "media-url.html" .src .src -}}
+{{- $poster := replace .src ".mp4" "-poster.webp" -}}
+<figure class="feature-video guide-video">
+  <video controls playsinline preload="none" src="{{ $url }}" poster="{{ partialCached "media-url.html" $poster $poster }}" aria-label="{{ .caption }}">
+    <a href="{{ $url }}">Watch this demonstration</a>
+  </video>
+  <figcaption>{{ .caption }}</figcaption>
+</figure>
+{{- /* */ -}}
