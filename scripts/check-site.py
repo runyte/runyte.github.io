@@ -1,6 +1,7 @@
 import argparse
 from html.parser import HTMLParser
 import json
+import re
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 import xml.etree.ElementTree as ET
@@ -112,9 +113,16 @@ def check_site(root):
         errors.append("Missing Runyte software data")
     if not pages["/"].title.startswith("Runyte — Modal Terminal Editor"):
         errors.append("Unexpected homepage title")
+    # Every guide video must land on a page: a renamed section would drop it silently.
+    listing = Path(__file__).resolve().parents[1] / "data/guide_videos.yaml"
+    if listing.exists():
+        shown = "".join(f.read_text(encoding="utf-8") for f in (root / "docs/user-guide").rglob("index.html"))
+        for src in re.findall(r"^\s*src:\s*(\S+)", listing.read_text(encoding="utf-8"), re.M):
+            if f"/{src}?v=" not in shown:
+                errors.append(f"data/guide_videos.yaml: {src} is not shown on any guide page")
     if errors:
         raise SystemExit("\n".join(errors))
-    print(f"Checked {len(pages)} pages: metadata, headings, internal links and anchors, preview images, sitemap, robots, and software data.")
+    print(f"Checked {len(pages)} pages: metadata, headings, internal links and anchors, preview images, sitemap, robots, guide videos, and software data.")
 
 
 if __name__ == "__main__":

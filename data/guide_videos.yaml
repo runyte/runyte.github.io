@@ -1,0 +1,46 @@
+# Short videos shown in user guide pages. `page` is the guide section's ID.
+# `after` names a heading inside that page; without it the video opens the
+# page. Each video has a poster beside it: NAME-poster.webp for NAME.mp4.
+# demos/guide/README.md says how they are recorded.
+- page: start-runyte-in-a-project
+  src: videos/guide/start.mp4
+  caption: Start Runyte in a project. The status line shows the mode, and the interaction line names each key.
+- page: open-a-file
+  after: with-the-finder
+  src: videos/guide/open-finder.mp4
+  caption: Open a file with the Finder - Space f, type part of the name, Enter.
+- page: open-a-file
+  after: from-the-explorer
+  src: videos/guide/open-explorer.mp4
+  caption: Open a file from the explorer - Space e, move with j and k, Enter.
+- page: open-a-file
+  after: by-its-path
+  src: videos/guide/open-path.mp4
+  caption: Open a file by its path - :open, Tab to complete, Enter.
+- page: select-then-act
+  after: a-word
+  src: videos/guide/select-word.mp4
+  caption: Select a word with w, delete it with d, then undo with u and redo with U.
+- page: select-then-act
+  after: whole-lines
+  src: videos/guide/select-lines.mp4
+  caption: Select two lines with x x, copy them with y and paste them with p.
+- page: select-then-act
+  after: every-match
+  src: videos/guide/select-search.mp4
+  caption: Select every match with s, then keep one with a comma.
+- page: type-some-text
+  src: videos/guide/type-text.mp4
+  caption: Type in Insert mode, go back to Normal with Esc, and save with Ctrl-s.
+- page: browse-the-files
+  src: videos/guide/browse.mp4
+  caption: Browse with the explorer - Space e, - for the parent, Enter to go in or open.
+- page: split-the-screen
+  src: videos/guide/split.mp4
+  caption: Split the screen with Ctrl-w v and Ctrl-w s, move with Ctrl-w h and l, close with Ctrl-w c.
+- page: open-a-terminal
+  src: videos/guide/terminal.mp4
+  caption: Open a terminal, give the keys back with Ctrl-\, freeze a snapshot, and return with Space t q.
+- page: ask-for-help
+  src: videos/guide/help.mp4
+  caption: The Space key hints, contextual help with Space ?, and the command palette.

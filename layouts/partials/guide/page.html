@@ -38,7 +38,18 @@
           {{ if ne $url $page.RelPermalink }}<p class="guide-legacy-anchor" id="{{ $anchor }}">This section has its own page. <a href="{{ $url | relURL }}#{{ $anchor }}">Continue to the section →</a></p>{{ end }}
         {{ end }}
       {{ end }}
-      {{ .Content }}
+      {{ $content := .Content }}
+      {{ range where (hugo.Data.guide_videos | default slice) "page" .Params.guideID }}
+        {{ $figure := partial "guide/video.html" . }}
+        {{ with .after }}
+          {{ $placed := replaceRE (printf `(<h[2-6][^>]*\sid="%s"[^>]*>.*?</h[2-6]>)` .) (printf "${1}\n%s" (replace $figure "$" "$$")) $content 1 }}
+          {{ if eq $placed $content }}{{ errorf "data/guide_videos.yaml: no heading %q on guide page %q" . $page.Params.guideID }}{{ end }}
+          {{ $content = $placed }}
+        {{ else }}
+          {{ $figure }}
+        {{ end }}
+      {{ end }}
+      {{ $content | safeHTML }}
       {{ $children := where (where $navigation "level" 3) "group" .Params.guideID }}
       {{ with $children }}
         <h2>In this section</h2>
