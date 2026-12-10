@@ -97,7 +97,7 @@ def check_site(root):
                     errors.append(f"{route}: missing anchor {link}")
             elif not (root / path.lstrip("/")).is_file():
                 errors.append(f"{route}: missing target {link}")
-    required = {"/docs/", "/docs/user-guide/", "/guides/coding-agents/", "/guides/persistent-workspaces/", "/guides/from-helix/"}
+    required = {"/website-controls/", "/docs/user-guide/", "/guides/coding-agents/", "/guides/persistent-workspaces/", "/guides/from-helix/"}
     if not required <= pages.keys():
         errors.append(f"Missing pages: {required - pages.keys()}")
     sitemap = ET.parse(root / "sitemap.xml")

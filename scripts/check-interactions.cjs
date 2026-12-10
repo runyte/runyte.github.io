@@ -72,8 +72,8 @@ const base = process.env.BASE_URL || "http://127.0.0.1:1313";
     await openCommand("about");
     await page.waitForURL(`${base}/`);
     await openCommand("help");
-    await page.waitForURL("**/docs/");
-    assert.equal(await page.locator('.site-nav a[href="/docs/user-guide/"]').count(), 0);
+    await page.waitForURL("**/docs/user-guide/");
+    assert.equal(await page.locator('.site-nav a[href="/docs/"]').count(), 0);
     assert.equal(await page.locator('.site-nav a[href="/help/"]').count(), 0);
     await page.goBack();
     await page.waitForURL(`${base}/`);
@@ -258,7 +258,7 @@ const base = process.env.BASE_URL || "http://127.0.0.1:1313";
       "/plugins/",
       "/screenshots/",
       "/performance/",
-      "/docs/",
+      "/website-controls/",
       "/docs/user-guide/",
       "/docs/user-guide/install-and-run/windows-support/",
       "/guides/from-helix/",
@@ -294,7 +294,7 @@ const base = process.env.BASE_URL || "http://127.0.0.1:1313";
     });
     const plain = await noJS.newPage();
     await plain.goto(`${base}/help/`);
-    await plain.waitForURL("**/docs/");
+    await plain.waitForURL("**/docs/user-guide/");
     await plain.goto(base);
     await plain.locator(".site-nav a", { hasText: "Plugins" }).click();
     await plain.waitForURL("**/plugins/");

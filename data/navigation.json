@@ -22,8 +22,15 @@
   },
   {
     "title": "Docs",
-    "url": "/docs/",
-    "description": "User guide and workflow guides."
+    "url": "/docs/user-guide/",
+    "description": "The complete Runyte manual.",
+    "keywords": [
+      "user guide",
+      "documentation",
+      "help",
+      "manual",
+      "introduction"
+    ]
   },
   {
     "title": "Plugins",
@@ -42,14 +49,8 @@
     "menu": false
   },
   {
-    "title": "User guide",
-    "url": "/docs/user-guide/",
-    "description": "The complete Runyte manual.",
-    "menu": false
-  },
-  {
     "id": "repository",
-    "title": "GitHub \u2197",
+    "title": "GitHub ↗",
     "url": "https://github.com/runyte/runyte",
     "description": "Runyte repository and source code.",
     "keywords": [
