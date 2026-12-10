@@ -91,8 +91,13 @@ registry. Page navigation comes from `data/navigation.json`.
 
 - `Space ?`: website help and the shortcut setting.
 - `Space n`: filter and open website pages.
-- `:help`, `:about`, `:demo`, `:q`: documentation, home, video, and quit.
+- `:help`, `:about`, `:demo`, `:q`: the user guide, home, video, and quit.
 - `Esc`: close the current dialog or cancel a pending sequence.
+
+`/website-controls/` lists these keys; only the home page links to it. The
+Docs entry opens the user guide's first page, and `/docs/` and `/help/` are
+aliases of it. `content/docs/_index.md` is not rendered; it only hosts the
+guide's content adapter.
 
 Ordinary links work without JavaScript. `:q` shows an exit view when the browser
 refuses to close its tab. Native video controls remain usable without scripts.

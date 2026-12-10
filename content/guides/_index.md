@@ -9,4 +9,4 @@ description: Practical Runyte guides for coding agents, persistent terminal work
 - [Persistent terminal workspaces](/guides/persistent-workspaces/).
 - [Move from Helix to Runyte](/guides/from-helix/).
 
-See the [documentation](/docs/) for the complete user guide and reference.
+See the [user guide](/docs/user-guide/) for the complete reference.

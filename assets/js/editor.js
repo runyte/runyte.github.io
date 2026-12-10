@@ -48,8 +48,8 @@
       id: "documentation",
       keys: ":help",
       command: "help",
-      label: "Open documentation",
-      run: () => location.assign("/docs/"),
+      label: "Open the user guide",
+      run: () => location.assign("/docs/user-guide/"),
     },
     {
       id: "about",
@@ -96,8 +96,8 @@
     {
       id: "docs",
       command: "docs",
-      label: "Browse documentation",
-      run: () => location.assign("/docs/"),
+      label: "Open the user guide",
+      run: () => location.assign("/docs/user-guide/"),
     },
     ...["github", "repository"].map((command) => ({
       id: command,
@@ -154,7 +154,7 @@
     }
     if (view === "help") {
       document.querySelector("#help-context").textContent =
-        `You are viewing ${document.body.dataset.page}. Use Navigator to open another page, or :help to browse documentation.`;
+        `You are viewing ${document.body.dataset.page}. Use Navigator to open another page, or :help to open the user guide.`;
     }
     if (view === "demo" && !overview.getAttribute("src"))
       overview.src = overview.dataset.src;
