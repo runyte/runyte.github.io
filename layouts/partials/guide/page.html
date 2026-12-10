@@ -8,11 +8,18 @@
         <ol>
           {{ range $navigation }}
             {{ if le .level 2 }}
+              {{ $link := printf `<a href="%s"%s>%s</a>` (.url | relURL) (cond (eq $page.RelPermalink (.url | relURL)) ` aria-current="page"` "") (cond (eq .level 1) "Introduction" (.title | htmlEscape)) }}
+              {{ $chapter := .id }}
+              {{ $children := where (where $navigation "level" 3) "group" .id }}
               <li>
-                <a href="{{ .url | relURL }}"{{ if eq $page.RelPermalink (.url | relURL) }} aria-current="page"{{ end }}>{{ if eq .level 1 }}Overview{{ else }}{{ .title }}{{ end }}</a>
-                {{ $children := where (where $navigation "level" 3) "group" .id }}
                 {{ with $children }}
-                  <ol>{{ range . }}<li><a href="{{ .url | relURL }}"{{ if eq $page.RelPermalink (.url | relURL) }} aria-current="page"{{ end }}>{{ .title }}</a></li>{{ end }}</ol>
+                  {{/* The arrow folds the chapter; its title stays a link. */}}
+                  <details class="guide-toc-chapter"{{ if or (eq $page.Params.guideID $chapter) (eq $page.Params.guideGroup $chapter) }} open{{ end }}>
+                    <summary>{{ $link | safeHTML }}</summary>
+                    <ol>{{ range . }}<li><a href="{{ .url | relURL }}"{{ if eq $page.RelPermalink (.url | relURL) }} aria-current="page"{{ end }}>{{ .title }}</a></li>{{ end }}</ol>
+                  </details>
+                {{ else }}
+                  {{ $link | safeHTML }}
                 {{ end }}
               </li>
             {{ end }}

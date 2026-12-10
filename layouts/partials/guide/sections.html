@@ -7,6 +7,7 @@
 {{- $anchors := dict -}}
 {{- $sources := dict .sourcePath "/docs/user-guide/" -}}
 {{- $used := dict -}}
+{{- $pendingLines := slice -}}
 {{- $group := "" -}}
 {{- $current := dict "id" "" "title" "User guide" "level" 1 "group" "" "path" "user-guide" "url" "/docs/user-guide/" -}}
 {{- $lines := slice -}}
@@ -61,7 +62,8 @@
     {{- $used = merge $used (dict $id true) -}}
     {{- if le $level 3 -}}
       {{- $sections = $sections | append (merge $current (dict "body" (delimit $lines "\n") "sourcePath" $sourcePath)) -}}
-      {{- $lines = slice -}}
+      {{- $lines = $pendingLines -}}
+      {{- $pendingLines = slice -}}
       {{- if eq $level 2 -}}
         {{- $group = $id -}}
         {{- with index $source.sourcePaths $text }}{{ $sourcePath = . }}{{ end -}}
@@ -73,18 +75,33 @@
         {{- $sources = merge $sources (dict $sourcePath $current.url) -}}
       {{- end -}}
     {{- else -}}
+      {{- with $pendingLines }}{{ $lines = $lines | append . }}{{ end -}}
+      {{- $pendingLines = slice -}}
       {{- $lines = $lines | append (printf "%s %s {#%s}" (index $match 1) $text $id) -}}
     {{- end -}}
     {{- $anchors = merge $anchors (dict $id $current.url) -}}
     {{- continue -}}
   {{- end -}}
-  {{- range findRESubmatch `<a\s+id="([^"]+)"` $line -}}
-    {{- $anchors = merge $anchors (dict (index . 1) $current.url) -}}
+  {{- if and (findRE `^\s*(<a\s+id="[^"]+"\s*>\s*</a>\s*)+$` $line) -}}
+    {{- $pendingLines = $pendingLines | append $line -}}
+    {{- continue -}}
+  {{- end -}}
+  {{- if strings.TrimSpace $line -}}
+    {{- with $pendingLines }}{{ $lines = $lines | append . }}{{ end -}}
+    {{- $pendingLines = slice -}}
   {{- end -}}
   {{- if findRE `^ {0,3}\[[^]]+\]:\s*\S` $line -}}
     {{- $references = $references | append $line -}}
   {{- end -}}
   {{- $lines = $lines | append $line -}}
 {{- end -}}
+{{- with $pendingLines }}{{ $lines = $lines | append . }}{{ end -}}
 {{- $sections = $sections | append (merge $current (dict "body" (delimit $lines "\n") "sourcePath" $sourcePath)) -}}
+{{- /* Each explicit anchor belongs to the page whose text now holds it. */ -}}
+{{- range $sections -}}
+  {{- $url := .url -}}
+  {{- range findRESubmatch `<a\s+id="([^"]+)"` .body -}}
+    {{- $anchors = merge $anchors (dict (index . 1) $url) -}}
+  {{- end -}}
+{{- end -}}
 {{- return (dict "sections" $sections "anchors" $anchors "sources" $sources "references" (delimit $references "\n")) -}}
