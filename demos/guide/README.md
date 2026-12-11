@@ -1,7 +1,8 @@
 # User guide videos
 
 `static/videos/guide/` holds the short clips shown in the user guide's First
-steps and Panes chapters. `data/guide_videos.yaml` says which page, and which heading in
+steps and Panes chapters, and in the Custom key bindings sections on submodes
+and temporary modes. `data/guide_videos.yaml` says which page, and which heading in
 it, each clip goes under. `layouts/partials/guide/video.html` draws one.
 
 Each clip is 1920 × 1080, 30 fps, H.264/yuv420p and silent, with a WebP
@@ -33,6 +34,8 @@ poster beside it taken from its title card.
 | `floating.mp4` | `Ctrl-w P`, dragging the title and a border, `Ctrl-w p` twice |
 | `zen.mp4` | `Space w f` twice, `Space w z` twice |
 | `compact.mp4` | `Space o o`, Pane style, compact, `Ctrl-o` |
+| `submode.mp4` | The guide's `delete-pending` operator: `d w`, `d d`, `d Esc` |
+| `temporary.mp4` | `x`, `x`, `j`; then `i`, `Ctrl-o`, `g g` with the guide's one-command binding |
 
 ## Look
 
@@ -49,7 +52,8 @@ caption talks about it.
 
 A take can add settings with `config` (see `fixture.build`): `editor` lines
 go under `editor:`, `extra` adds top-level sections such as `keys` and
-`modes`, and `writable` lets the settings page save. The Panes
+`modes`, and `writable` lets the settings page save. The submode takes use the
+Custom key bindings chapter's own examples, so change them together. The Panes
 takes set `editor.zen_width: 56`, because at 80 columns the default 100 leaves
 Zen nothing to centre. Mouse gestures are SGR mouse reports; `manual.py` draws
 the pointer from the take's `ptr` track, with a soft ring while a button is

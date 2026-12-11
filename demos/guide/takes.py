@@ -385,5 +385,59 @@ def compact():
     s.press(10.3,["\x0f"],"Ctrl-o")
     return dict(setup=three_panes,score=s,dur=14.0,config=dict(writable=True))
 
+# ------------------------------------------------- Submodes and temporary modes
+# The configurations are the Custom key bindings chapter's own examples.
+OPERATOR="""modes:
+  delete-pending:
+    inherits: normal
+    motions: extend
+    display-name: DEL
+    after-each: [cut-selection, {action: mode-enter, arg: normal}]
+keys:
+  bind:
+    normal:
+      d: {action: mode-enter, arg: delete-pending, keep-count: true, keep-register: true}
+    delete-pending:
+      d: select-line
+      i: null
+      i w: select-inside-word
+"""
+ONE_COMMAND="""keys:
+  bind:
+    insert:
+      Ctrl-o: {action: mode-enter, arg: normal, temporary: command}
+"""
+def at_line(path,n):
+    def setup(c): opened(path)(c); c.k(f"{n}G",.3); quiet(c)
+    return setup
+
+@scene
+def submode():
+    s=Manual(title="A submode",sub="delete what?")
+    s.step(1.4,"Press d, and the status line shows DEL",1)
+    s.press(1.9,["d"],"d"); s.ring(2.2,4.6,(0,ROWS-2,4,ROWS-2))
+    s.step(4.8,"Press w: the word is cut, and you are back in Normal",2)
+    s.press(5.3,["w"],"w")
+    s.step(7.4,"d d deletes the line",None)
+    s.press(7.9,["d"],"d"); s.press(8.9,["d"],"d")
+    s.step(10.4,"d then Esc goes back, with nothing done",3)
+    s.press(10.9,["d"],"d"); s.press(12.2,[ESC],"Esc")
+    return dict(setup=at_line("README.md",3),score=s,dur=14.5,config=dict(extra=OPERATOR))
+
+@scene
+def temporary():
+    s=Manual(title="Temporary modes")
+    s.step(1.4,"x selects the line and enters Select for a moment")
+    s.press(1.9,["x"],"x")
+    s.step(3.4,"x again adds the next line, still in Select")
+    s.press(3.9,["x"],"x")
+    s.step(5.4,"j goes back to Normal first, then moves")
+    s.press(5.9,["j"],"j")
+    s.step(7.6,"In Insert, Ctrl-o enters Normal for one command")
+    s.press(8.1,["i"],"i"); s.press(9.2,["\x0f"],"Ctrl-o")
+    s.step(10.6,"g g goes to the top, and you are back in Insert")
+    s.press(11.1,["g","g"],"g g")
+    return dict(setup=at_line("README.md",7),score=s,dur=14.0,config=dict(extra=ONE_COMMAND))
+
 if __name__=="__main__":
     n=sys.argv[1]; d=TAKES[n](); take(n,d["setup"],d["score"],d["dur"],d.get("shell",False),d.get("config"))

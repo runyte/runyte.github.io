@@ -83,3 +83,11 @@
 - page: compact-panes
   src: videos/guide/compact.mp4
   caption: Choose compact for Pane style on the settings page (Space o o), and each pane gets a title strip in place of its frame.
+- page: submodes-and-completion-programs
+  after: an-operator-like-vims-d
+  src: videos/guide/submode.mp4
+  caption: The delete-pending submode - d shows DEL in the status line, w deletes a word, d d a line, and d Esc nothing.
+- page: mode-entry-and-conditional-programs
+  after: temporary-modes
+  src: videos/guide/temporary.mp4
+  caption: x enters Select for a moment, and j returns to Normal before it moves. In Insert, Ctrl-o runs one Normal command, g g, and comes back.
