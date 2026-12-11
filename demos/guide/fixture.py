@@ -12,11 +12,11 @@ editor:
   soft_wrap: {wrap}
   font_size: {font}
   command_mode_dim: false
-git:
+{editor}git:
   refresh_interval_seconds: 0
 {extra}"""
 
-def build(name, wrap="false", font=40, extra="", shell=False):
+def build(name, wrap="false", font=40, extra="", shell=False, editor="", writable=False):
     """Returns the take's root, holding orbit/, home/, settings/ and run/."""
     root=HERE/"takes"/name
     shutil.rmtree(root,ignore_errors=True)
@@ -31,8 +31,11 @@ def build(name, wrap="false", font=40, extra="", shell=False):
         if i==n-1 and (HERE/"field-guide.pdf").exists(): shutil.copyfile(HERE/"field-guide.pdf",ws/"field-guide.pdf")
         subprocess.run(g+["add","-A"],check=True); subprocess.run(g+["commit","-q","--allow-empty","-m",msg],check=True)
     (ws/".git/info/exclude").write_text(".runyte/\n")
-    (root/"settings/config.yaml").write_text(CONFIG.format(wrap=wrap,font=font,extra=extra))
+    (root/"settings/config.yaml").write_text(CONFIG.format(wrap=wrap,font=font,extra=extra,editor="".join(f"  {line}\n" for line in editor.splitlines())))
     (root/"home/.bashrc").write_text("PROMPT_COMMAND=\nPS1='\\[\\e[96m\\]\\W\\[\\e[0m\\] $ '\nexport GIT_PAGER=cat\n")
+    # The settings page saves by replacing the file, so a take that saves binds the whole directory.
+    conf=(f"--bind {root}/settings /home/you/.config/runyte" if writable else
+          f"--dir /home/you/.config/runyte --ro-bind {root}/settings/config.yaml /home/you/.config/runyte/config.yaml")
     (root/"run.sh").write_text(textwrap.dedent(f"""\
         #!/bin/bash
         # Runyte in a mount namespace that shows a neutral home directory.
@@ -40,7 +43,7 @@ def build(name, wrap="false", font=40, extra="", shell=False):
           --ro-bind {root}/home/.bashrc /home/you/.bashrc --bind {root}/run /home/you/.run \\
           ${{DEMO_BIND:-}} --setenv PATH /home/you/.local/bin:/usr/bin:/bin --setenv HOME /home/you --setenv SHELL /bin/bash --chdir {'/home/you' if shell else '/home/you/orbit'} \\
           --dir /home/you/.local --dir /home/you/.local/bin --ro-bind {BIN} /home/you/.local/runyte --ro-bind {root}/bin/runyte /home/you/.local/bin/runyte \\
-          --dir /home/you/.config --dir /home/you/.config/runyte --ro-bind {root}/settings/config.yaml /home/you/.config/runyte/config.yaml \\
+          --dir /home/you/.config {conf} \\
           --unsetenv WAYLAND_DISPLAY --die-with-parent "$DEMO_BIN"
         """)); (root/"run.sh").chmod(0o755)
     # Every take runs this wrapper, which gives Runyte the take's settings. The

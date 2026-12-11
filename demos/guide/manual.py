@@ -11,7 +11,7 @@ HERE=lab.HERE; FPS=30
 WH=868; WW=round(WH*TW/TH); WX=(W-WW)/2; WY=30     # the window at rest
 BAND=WY+WH+22                                        # top of the caption band
 MODES={"NOR":("Normal",LAV),"INS":("Insert",GRN),"SEL":("Select",COP),"REP":("Replace",ROSE),
-       "CMD":("Command",(214,190,110)),"TER":("Terminal",(110,190,200)),"TRM":("Terminal",(110,190,200))}
+       "CMD":("Command",(214,190,110)),"DEL":("Delete",(232,150,112)),"TER":("Terminal",(110,190,200)),"TRM":("Terminal",(110,190,200))}
 
 class Take:
     def __init__(self,name):
@@ -70,6 +70,25 @@ def highlight(fr,cam,box,v):
     d.rounded_rectangle((X0,Y0,X1,Y1),14,outline=(250,214,120,round(235*v)),width=5)
     fr.paste(ov.convert("RGB"),(0,0),ov.getchannel("A"))
 
+def pointer_at(ptr,t):
+    """Where the mouse pointer is at t, in 1-based cells, and whether a button is down; None when hidden."""
+    if not ptr or t<ptr[0][0]-.4 or t>ptr[-1][0]+.8: return None
+    for a,b in zip(ptr,ptr[1:]):
+        if a[0]<=t<b[0]:
+            u=(t-a[0])/(b[0]-a[0]) if b[0]>a[0] else 1
+            return a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u,a[3]
+    q=ptr[0] if t<ptr[0][0] else ptr[-1]
+    return q[1],q[2],q[3]
+
+def draw_pointer(fr,cam,at):
+    """The pointer's tip sits in the middle of the cell the gesture names."""
+    x,y,w,h=cam; cx,cy,down=at
+    X=x+(PX+(cx-.5)*CWd)/TW*w; Y=y+(PY+(cy-.5)*CHt)/TH*h
+    if down:
+        ov=Image.new("RGBA",(W,H),(0,0,0,0)); ImageDraw.Draw(ov).ellipse((X-26,Y-26,X+26,Y+26),fill=(250,214,120,90))
+        fr.paste(ov.convert("RGB"),(0,0),ov.getchannel("A"))
+    fr.paste(POINTER.convert("RGB"),(round(X-4),round(Y-4)),POINTER.getchannel("A"))
+
 def render(name,out=None,only=None):
     tk=Take(name); d=tk.d; meta=d["meta"]; steps=d["steps"]; cues=d["cues"]; hls=d.get("hl",[]); cams=d.get("cam",[])
     INTRO=meta.get("intro",1.2); DUR=d["dur"]; N=round(DUR*FPS)
@@ -122,6 +141,8 @@ def render(name,out=None,only=None):
                 row=h_["row"]%lab.ROWS; line=tk.term.screen.display[row]; i=line.find(h_["find"])
                 box=(i,row,i+len(h_["find"])-1,row) if i>=0 else None
             if box: highlight(fr,cam,box,window(t,h_["t0"],h_["t1"],.3,.3))
+        at=pointer_at(d.get("ptr",[]),t)
+        if at and soft==0: draw_pointer(fr,cam,at)
         # title card over the softened window
         if soft>0:
             v=1-smooth(span(t,INTRO-.6,INTRO-.35)) if t<DUR/2 else smooth(span(t,DUR-.35,DUR-.1))

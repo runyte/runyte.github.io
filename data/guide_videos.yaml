@@ -44,3 +44,42 @@
 - page: ask-for-help
   src: videos/guide/help.mp4
   caption: The Space key hints, contextual help with Space ?, and the command palette.
+- page: panes
+  src: videos/guide/panes-try.mp4
+  caption: Split with Space w v, move with Space w h and l, centre with Space w z, float with Ctrl-w p, close with Space w c.
+- page: pane-keys
+  src: videos/guide/pane-keys.mp4
+  caption: Space w lists the pane commands. Space w x swaps two panes, Space w J moves one to the bottom edge, Space w o closes the others.
+- page: splitting
+  src: videos/guide/splitting.mp4
+  caption: A split shows the same listing on the same row until you go elsewhere, and closing a pane keeps what it showed.
+- page: fast-pane-keys
+  src: videos/guide/fast-keys.mp4
+  caption: With editor.fast_pane_keys on, Ctrl-h and Ctrl-l move between panes, in Insert mode too.
+- page: moving-panes-with-the-mouse
+  src: videos/guide/move-panes.mp4
+  caption: Alt-drag a pane to an outer edge, onto part of another pane to split it, or into its middle to swap them. :move does the same from the keyboard.
+- page: moving-panes-with-the-mouse
+  after: extending-a-pane
+  src: videos/guide/extend-pane.mp4
+  caption: Shift-Alt-drag C up into A to extend it, then preview :merge from the keyboard and cancel with Esc.
+- page: resizing
+  src: videos/guide/resize-mouse.mp4
+  caption: Drag the border between two panes to resize them.
+- page: resizing
+  after: keyboard-resize-preview
+  src: videos/guide/resize-keys.mp4
+  caption: :resize previews the layout. l moves the right edge, u undoes a step, Enter applies.
+- page: resizing
+  after: equalizing
+  src: videos/guide/equalize.mp4
+  caption: Space w = evens out the pane sizes.
+- page: floating-panes
+  src: videos/guide/floating.mp4
+  caption: Ctrl-w P opens a floating pane. Drag its title to move it and a border to resize it, and Ctrl-w p hides and shows it.
+- page: zen-and-fullscreen
+  src: videos/guide/zen.mp4
+  caption: Space w f makes the pane fill the editor, and Space w z does too, with the text centred. Each key again restores the layout.
+- page: compact-panes
+  src: videos/guide/compact.mp4
+  caption: Choose compact for Pane style on the settings page (Space o o), and each pane gets a title strip in place of its frame.
