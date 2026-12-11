@@ -1,7 +1,7 @@
 # User guide videos
 
 `static/videos/guide/` holds the short clips shown in the user guide's First
-steps chapter. `data/guide_videos.yaml` says which page, and which heading in
+steps and Panes chapters. `data/guide_videos.yaml` says which page, and which heading in
 it, each clip goes under. `layouts/partials/guide/video.html` draws one.
 
 Each clip is 1920 × 1080, 30 fps, H.264/yuv420p and silent, with a WebP
@@ -21,6 +21,18 @@ poster beside it taken from its title card.
 | `split.mp4` | `Ctrl-w v`, `Space f`, `Ctrl-w s`, `Ctrl-w h`, `Ctrl-w l`, `Ctrl-w c` |
 | `terminal.mp4` | `:terminal`, `ls`, `Ctrl-\` twice, `Space t q` |
 | `help.mp4` | `Space` key hints, `Space ?`, the command palette |
+| `panes-try.mp4` | Panes' Try it: `Space w v`, `Space f`, `Space w h`/`l`, `Space w z`, `Ctrl-w p`, `Space w c` |
+| `pane-keys.mp4` | The `Space w` hints, `Space w x`, `Space w J`, `Space w o` |
+| `splitting.mp4` | A directory listing split with `Space w v`, `Enter` in the new pane, `Space w c`, `Space b b` |
+| `fast-keys.mp4` | `Ctrl-h`, `Ctrl-l` with `editor.fast_pane_keys`, in Normal and Insert |
+| `move-panes.mp4` | Alt-drag to an outer edge, onto part of a pane and into its middle; `:move`, `l l`, `Enter` |
+| `extend-pane.mp4` | Shift-Alt-drag in an `AA / BC` layout; `:merge`, `k`, `Esc` |
+| `resize-mouse.mp4` | Dragging the border between two panes |
+| `resize-keys.mp4` | `:resize`, `l` ten times, `u` twice, `Enter` |
+| `equalize.mp4` | `Space w =` on an uneven layout |
+| `floating.mp4` | `Ctrl-w P`, dragging the title and a border, `Ctrl-w p` twice |
+| `zen.mp4` | `Space w f` twice, `Space w z` twice |
+| `compact.mp4` | `Space o o`, Pane style, compact, `Ctrl-o` |
 
 ## Look
 
@@ -34,6 +46,14 @@ the keys are pressed. A yellow ring points at a part of the screen when the
 caption talks about it.
 
 ## How they are made
+
+A take can add settings with `config` (see `fixture.build`): `editor` lines
+go under `editor:`, `extra` adds top-level sections such as `keys` and
+`modes`, and `writable` lets the settings page save. The Panes
+takes set `editor.zen_width: 56`, because at 80 columns the default 100 leaves
+Zen nothing to centre. Mouse gestures are SGR mouse reports; `manual.py` draws
+the pointer from the take's `ptr` track, with a soft ring while a button is
+down.
 
 The terminal edition of a release binary runs in a pseudo-terminal at 80 × 22
 in a small made-up Rust project, Orbit (`files.py`), with a neutral home

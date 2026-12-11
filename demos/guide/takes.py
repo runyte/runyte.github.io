@@ -18,8 +18,9 @@ class Manual(Score):
     def ring_text(self,t0,t1,row,find): self.hl.append({"t0":t0,"t1":t1,"row":row,"find":find})
     def look(self,t,zoom,fx,fy): self.cam.append([t,zoom,fx,fy])
 
-def take(name,setup,score,dur,shell=False):
-    root=fixture.build(name,shell=shell); fixture.clean_env(); os.environ["DEMO_BIN"]="/bin/bash" if shell else fixture.binary("terminal")
+def take(name,setup,score,dur,shell=False,config=None):
+    """config: extra settings for the take, as fixture.build's keyword arguments."""
+    root=fixture.build(name,shell=shell,**(config or {})); fixture.clean_env(); os.environ["DEMO_BIN"]="/bin/bash" if shell else fixture.binary("terminal")
     with Cap(options(root)) as c:
         fix_stream(c); c.pump(1.5 if not shell else .6)
         setup(c)
@@ -204,5 +205,185 @@ def help():
     s.press(13.0,[ESC],"Esc")
     return dict(setup=opened("src/sky.rs"),score=s,dur=15.0)
 
+# ---------------------------------------------------------------- Panes
+SP=" "
+def two_panes(left,right):
+    """The left pane shows left, the focused right pane shows right."""
+    def setup(c): opened(left)(c); c.k(CW+"v",.5); c.cmd(f"open {right}",.6); quiet(c)
+    return setup
+
+@scene
+def panes_try():
+    s=Manual(title="Panes",sub="try it")
+    s.step(1.4,"Space w v splits the pane in two",1)
+    s.press(1.8,[SP,"w","v"],"Space w v")
+    s.step(3.4,"Open another file in the new pane",2)
+    s.press(3.9,[SP,"f"],"Space f"); s.typ(4.7,"plan",.14); s.press(5.7,[CR],"Enter")
+    s.step(6.9,"Space w h and Space w l move between panes",3)
+    s.press(7.4,[SP,"w","h"],"Space w h"); s.press(8.9,[SP,"w","l"],"Space w l")
+    s.step(10.3,"Space w z centres the pane on the screen",4)
+    s.press(10.8,[SP,"w","z"],"Space w z"); s.press(12.9,[SP,"w","z"],"Space w z")
+    s.step(14.2,"Ctrl-w p opens a floating pane",5)
+    s.press(14.7,[CW,"p"],"Ctrl-w p"); s.press(16.8,[CW,"p"],"Ctrl-w p")
+    s.step(18.1,"Space w c closes the pane",6)
+    s.press(18.6,[SP,"w","c"],"Space w c")
+    return dict(setup=opened("src/sky.rs"),score=s,dur=21.0,config=ZEN)
+
+@scene
+def pane_keys():
+    s=Manual(title="Pane keys")
+    s.step(1.4,"Space w lists every pane command")
+    s.press(1.8,[SP,"w"],"Space w",life=3.2)
+    s.press(5.0,[ESC],"Esc")
+    s.step(5.8,"Space w x swaps the two panes")
+    s.press(6.3,[SP,"w","x"],"Space w x")
+    s.step(8.0,"Space w J moves the pane to the bottom edge")
+    s.press(8.5,[SP,"w","J"],"Space w J")
+    s.step(10.4,"Space w o closes every other pane")
+    s.press(10.9,[SP,"w","o"],"Space w o")
+    return dict(setup=two_panes("src/sky.rs","src/planet.rs"),score=s,dur=13.5)
+
+ZEN=dict(editor="zen_width: 56")   # the clips are 80 columns wide; Zen needs room to centre
+ALT,SHIFT=8,4                      # SGR mouse modifier bits
+def approach(s,t,x0,y0,x1,y1,d=.6):
+    """Show the pointer moving to where a gesture starts."""
+    for i in range(13): u=ease(i/12); s.at(t+d*i/12,x0+(x1-x0)*u,y0+(y1-y0)*u)
+
+@scene
+def splitting():
+    s=Manual(title="Splitting")
+    s.step(1.4,"Space e opens a directory listing",1)
+    s.press(1.8,[SP,"e"],"Space e")
+    for i in range(4): s.press(2.8+i*.35,["k"],"k")
+    s.step(4.4,"The split shows the same listing and row",2)
+    s.press(4.9,[SP,"w","v"],"Space w v")
+    s.step(7.0,"Go elsewhere, and it gets a listing of its own",3)
+    s.press(7.5,[CR],"Enter")
+    s.step(9.6,"Closing a pane never closes what it shows",4)
+    s.press(10.1,[SP,"w","c"],"Space w c")
+    s.press(11.6,[SP,"b","b"],"Space b b")
+    return dict(setup=lambda c:(opened("README.md")(c),c.cmd("open .",.6),c.k("gg",.3),quiet(c),c.cmd("open README.md",.5),quiet(c)),score=s,dur=15.0)
+
+@scene
+def fast_keys():
+    s=Manual(title="Fast pane keys",sub="editor.fast_pane_keys: true")
+    s.step(1.4,"Ctrl-h and Ctrl-l move between panes",1)
+    s.press(1.8,["\x1b[104;5u"],"Ctrl-h"); s.press(3.2,["\x1b[108;5u"],"Ctrl-l")
+    s.step(4.6,"They work while you type, too",2)
+    s.press(5.1,["i"],"i"); s.typ(5.7,"// ",.12)
+    s.press(6.8,["\x1b[104;5u"],"Ctrl-h"); s.press(8.2,["\x1b[108;5u"],"Ctrl-l")
+    s.press(9.6,[ESC],"Esc")
+    return dict(setup=two_panes("src/sky.rs","src/planet.rs"),score=s,dur=12.0,config=dict(editor="fast_pane_keys: true"))
+
+@scene
+def move_panes():
+    s=Manual(title="Moving panes",sub="with the mouse")
+    s.step(1.2,"Hold Alt and drag a pane to the left edge",1)
+    approach(s,1.4,60,4,60,15)
+    s.drag(2.2,4.0,keyed([(60,15),(30,12),(2,10)]),ALT,hold=.9,chip="Alt drag")
+    s.step(5.6,"Drop it on part of a pane to split that pane",2)
+    approach(s,5.8,10,4,67,6)            # comet | sky | planet now
+    s.drag(6.6,8.2,keyed([(67,6),(52,14),(40,18)]),ALT,hold=.9,chip="Alt drag")
+    s.step(9.8,"Drop it in the middle of a pane to swap them",3)
+    approach(s,10.0,40,18,13,8)
+    s.drag(10.8,12.2,keyed([(13,8),(28,7),(40,6)]),ALT,hold=.9,chip="Alt drag")
+    s.step(14.0,":move does the same from the keyboard",4)
+    s.press(14.5,[":"],":"); t=s.typ(14.9,"move"); s.press(t+.3,[CR],"Enter")
+    s.press(16.6,["l"],"l"); s.press(17.8,["l"],"l"); s.press(19.0,[CR],"Enter")
+    return dict(setup=lambda c:(two_panes("src/sky.rs","src/planet.rs")(c),c.k(CW+"s",.5),c.cmd("open src/comet.rs",.6),quiet(c)),score=s,dur=21.5)
+
+@scene
+def extend_pane():
+    s=Manual(title="Extending a pane",sub="A on top, B and C below")
+    s.step(1.2,"Hold Shift and Alt, and drag C up into A",1)
+    approach(s,1.4,40,6,62,15)
+    s.drag(2.2,3.8,keyed([(62,15),(62,9),(62,4)]),ALT+SHIFT,hold=1.0,chip="Shift Alt drag")
+    s.step(5.6,"C now reaches the top, and A gave up the room",2)
+    s.step(8.0,":merge is the keyboard version",3)
+    s.press(8.4,[SP,"w","h"],"Space w h")
+    s.press(9.6,[":"],":"); t=s.typ(10.0,"merge"); s.press(t+.3,[CR],"Enter")
+    s.step(11.8,"Press k to grow it, and see what would close",3)
+    s.press(12.3,["k"],"k")
+    s.step(14.6,"Esc cancels",4)
+    s.press(15.1,[ESC],"Esc")
+    return dict(setup=lambda c:(opened("src/sky.rs")(c),c.k(CW+"s",.5),c.cmd("open src/planet.rs",.6),c.k(CW+"v",.5),c.cmd("open src/comet.rs",.6),quiet(c)),score=s,dur=17.5)
+
+@scene
+def resize_mouse():
+    s=Manual(title="Resizing",sub="with the mouse")
+    s.step(1.2,"Drag the border between two panes")
+    approach(s,1.4,20,10,40,10)
+    s.drag(2.2,4.0,keyed([(40,10),(52,10),(56,10)]),0,hold=.4)
+    approach(s,5.2,56,10,56,10,.1)
+    s.drag(5.6,7.0,keyed([(56,10),(46,10),(32,10)]),0,hold=.4)
+    return dict(setup=two_panes("src/sky.rs","src/planet.rs"),score=s,dur=9.5)
+
+@scene
+def resize_keys():
+    s=Manual(title="Resizing",sub="from the keyboard")
+    s.step(1.4,"Type :resize to preview the layout",1)
+    s.press(1.8,[":"],":"); t=s.typ(2.2,"resize"); s.press(t+.3,[CR],"Enter")
+    s.step(4.2,"Press l to move the right edge",2)
+    for i in range(10): s.press(4.7+i*.22,["l"],"l")
+    s.step(7.6,"Press u to undo a step",3)
+    s.press(8.1,["u"],"u"); s.press(9.0,["u"],"u")
+    s.step(10.8,"Enter applies, Esc cancels",4)
+    s.press(11.3,[CR],"Enter")
+    return dict(setup=lambda c:(two_panes("src/sky.rs","src/planet.rs")(c),c.k(CW+"h",.4)),score=s,dur=13.8)
+
+@scene
+def equalize():
+    s=Manual(title="Equalizing")
+    s.step(1.4,"Space w = gives every pane the same size")
+    s.press(2.0,[SP,"w","="],"Space w =")
+    def setup(c):
+        three_panes(c); c.k(CW+"h",.4); c.cmd("resize",.5)
+        for i in range(14): c.k("l",.05)
+        c.k(CR,.5); quiet(c)
+    return dict(setup=setup,score=s,dur=5.5)
+
+@scene
+def floating():
+    s=Manual(title="Floating panes")
+    s.step(1.4,"Ctrl-w P opens a floating pane",1)
+    s.press(1.8,[CW,"P"],"Ctrl-w P")
+    s.step(3.4,"Drag its title to move it",2)
+    approach(s,3.6,40,12,20,3)            # the title row; the frame spans 9-72 by 3-17
+    s.drag(4.4,5.8,keyed([(20,3),(22,3.5),(24,4)]),0,hold=.3)
+    s.step(6.8,"Drag a border to resize it",3)
+    approach(s,7.0,40,12,76,11,.5)        # the right border, after the move
+    s.drag(7.6,8.8,keyed([(76,11),(70,11),(64,11)]),0,hold=.3)
+    s.step(9.8,"Ctrl-w p hides it, and brings it back",4)
+    s.press(10.3,[CW,"p"],"Ctrl-w p"); s.press(12.0,[CW,"p"],"Ctrl-w p")
+    return dict(setup=opened("src/sky.rs"),score=s,dur=14.5)
+
+@scene
+def zen():
+    s=Manual(title="Zen and fullscreen")
+    s.step(1.4,"Space w f makes the pane fill the editor",1)
+    s.press(1.8,[SP,"w","f"],"Space w f"); s.press(4.0,[SP,"w","f"],"Space w f")
+    s.step(5.4,"Space w z does too, with the text centred",2)
+    s.press(5.9,[SP,"w","z"],"Space w z")
+    s.step(8.4,"Press it again for the layout you had",3)
+    s.press(8.9,[SP,"w","z"],"Space w z")
+    return dict(setup=two_panes("src/sky.rs","src/planet.rs"),score=s,dur=11.5,config=ZEN)
+
+def three_panes(c):
+    two_panes("src/sky.rs","src/planet.rs")(c); c.k(CW+"s",.5); c.cmd("open src/comet.rs",.6); quiet(c)
+
+@scene
+def compact():
+    s=Manual(title="Compact panes")
+    s.step(1.4,"Space o o opens the settings page",1)
+    s.press(1.8,[SP,"o","o"],"Space o o")
+    s.step(3.3,"Move to Pane style and press Enter",2)
+    for k in range(3): s.press(3.8+k*.4,["j"],"j")
+    s.press(5.4,[CR],"Enter")
+    s.step(6.6,"Choose compact and press Enter",3)
+    s.press(7.1,["\x1b[B"],"Down"); s.press(8.4,[CR],"Enter")
+    s.step(9.8,"Ctrl-o goes back. Each pane has a title strip now")
+    s.press(10.3,["\x0f"],"Ctrl-o")
+    return dict(setup=three_panes,score=s,dur=14.0,config=dict(writable=True))
+
 if __name__=="__main__":
-    n=sys.argv[1]; d=TAKES[n](); take(n,d["setup"],d["score"],d["dur"],d.get("shell",False))
+    n=sys.argv[1]; d=TAKES[n](); take(n,d["setup"],d["score"],d["dur"],d.get("shell",False),d.get("config"))
