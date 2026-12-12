@@ -29,10 +29,12 @@ def build(name, wrap="false", font=40, extra="", shell=False, editor="", writabl
         for p,text in items[i::n]:
             f=ws/p; f.parent.mkdir(parents=True,exist_ok=True); f.write_text(text)
         if i==n-1 and (HERE/"field-guide.pdf").exists(): shutil.copyfile(HERE/"field-guide.pdf",ws/"field-guide.pdf")
-        subprocess.run(g+["add","-A"],check=True); subprocess.run(g+["commit","-q","--allow-empty","-m",msg],check=True)
+        # Fixed dates in UTC, so a clip that shows the log shows neither the recording time nor its time zone.
+        when=dict(os.environ,GIT_AUTHOR_DATE=f"2026-11-{2+i:02d}T10:00:00+0000",GIT_COMMITTER_DATE=f"2026-11-{2+i:02d}T10:00:00+0000")
+        subprocess.run(g+["add","-A"],check=True); subprocess.run(g+["commit","-q","--allow-empty","-m",msg],check=True,env=when)
     (ws/".git/info/exclude").write_text(".runyte/\n")
     (root/"settings/config.yaml").write_text(CONFIG.format(wrap=wrap,font=font,extra=extra,editor="".join(f"  {line}\n" for line in editor.splitlines())))
-    (root/"home/.bashrc").write_text("PROMPT_COMMAND=\nPS1='\\[\\e[96m\\]\\W\\[\\e[0m\\] $ '\nexport GIT_PAGER=cat\n")
+    (root/"home/.bashrc").write_text("PROMPT_COMMAND=\nPS1='\\[\\e[96m\\]\\W\\[\\e[0m\\] $ '\nexport GIT_PAGER=cat\nexport TZ=UTC\n")
     # The settings page saves by replacing the file, so a take that saves binds the whole directory.
     conf=(f"--bind {root}/settings /home/you/.config/runyte" if writable else
           f"--dir /home/you/.config/runyte --ro-bind {root}/settings/config.yaml /home/you/.config/runyte/config.yaml")
