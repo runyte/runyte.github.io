@@ -38,12 +38,19 @@ grayscale; only screenshots and videos carry color. Text uses Geist and code
 uses JetBrains Mono, both self-hosted from `static/fonts/` under the SIL OFL.
 
 Screenshots live in `static/images/screenshots/` and open in a shared dialog
-controlled by `assets/js/screenshot-viewer.js`. All eight gallery images were
-captured from Runyte 0.2.0 (`188b03f`) on 7 September 2026 using isolated demo
+controlled by `assets/js/screenshot-viewer.js`. The gallery images not listed
+below were captured from Runyte 0.2.0 (`188b03f`) on 7 September 2026 using isolated demo
 projects and decoded PTY output at 160×58 cells, rendered with JetBrainsMono
 Nerd Font Medium and its bold/italic variants. Claude Code and Codex are
 real terminal applications. Each image uses a different theme, identified in
 its caption. Older assets remain available for existing external links.
+
+`about.webp` captures the About screen of Runyte 0.5.0 with `gruvbox`, at 160×58
+cells, rendered with JetBrainsMono Nerd Font Medium (20 px, 12×26 px cells). It
+shows the Orbit project of the [guide videos](demos/guide/README.md) and was
+captured on 2026-12-12 with `python3 demos/about/about.py OUTPUT.webp`, which
+needs the same setup as those videos. Binary SHA-256:
+`c50c306d1ebb6ee57404171cfee32e932afbd621dd555fd4d291e207487dfc30`.
 
 `compact-grid.webp` captures Runyte 0.4.5 terminal output with `rose-pine`
 and `editor.pane_style: compact`, at 180×64 cells, rendered with JetBrainsMono

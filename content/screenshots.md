@@ -15,7 +15,7 @@ Fonts follow your terminal settings.
 {{< screenshot
   src="images/screenshots/about.webp"
   theme="gruvbox"
-  alt="Runyte 0.2.0 About screen with current getting-started shortcuts."
+  alt="Runyte 0.5.0 About screen with getting-started keys and commands."
   caption="Start here. Discover commands as you go."
   eager="true"
 >}}

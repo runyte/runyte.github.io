@@ -86,7 +86,7 @@
 - page: submodes-and-completion-programs
   after: an-operator-like-vims-d
   src: videos/guide/submode.mp4
-  caption: The delete-pending submode - d shows DEL in the status line, w deletes a word, d d a line, and d Esc nothing.
+  caption: The Runyte preset with the configuration below added. Now d waits and shows DEL, as it waits in the Vim preset - w deletes a word, d the line, and Esc nothing. Without it, Runyte's d deletes the selection at once.
 - page: mode-entry-and-conditional-programs
   after: temporary-modes
   src: videos/guide/temporary.mp4
@@ -141,3 +141,173 @@
   after: mouse-and-colours
   src: videos/guide/terminal-mouse.mp4
   caption: vim asks for the mouse, so clicks move its cursor and the wheel scrolls its text.
+- page: files-and-buffers
+  after: try-it-2
+  src: videos/guide/files-try.mp4
+  caption: Open a file by name, search contents with Tab, create a file in a directory listing, and go back through the buffer list.
+- page: file-and-buffer-keys
+  src: videos/guide/file-keys.mp4
+  caption: Show a Markdown file as a page with ?, open the working directory with Space E, and open and close a scratch buffer.
+- page: the-finder
+  src: videos/guide/finder.mp4
+  caption: Find a file by part of its name, press Tab to search contents for the same text, and open the file at the matching line.
+- page: the-finder
+  after: finder-keys
+  src: videos/guide/finder-keys.mp4
+  caption: In the Finder, Ctrl-v and Ctrl-s open the result in a split, and Ctrl-t shows or hides the preview.
+- page: the-finder
+  after: writing-a-query
+  src: videos/guide/finder-query.mp4
+  caption: Letters match in order, a space separates terms, a slash at the end finds directories, and a capital letter makes the whole query case-sensitive.
+- page: the-finder
+  after: wider-scopes
+  src: videos/guide/finder-scopes.mp4
+  caption: The Finder skips ignored files. Space / a searches them too, and Space / p searches under a path you type.
+- page: opening-files-and-links
+  src: videos/guide/open-links.mp4
+  caption: g f opens the path or the Markdown link under the cursor, and Ctrl-o goes back.
+- page: opening-files-and-links
+  after: files-on-the-command-line
+  src: videos/guide/open-at-line.mp4
+  caption: Open two files from the shell, the first at a given line and column.
+- page: saving-and-closing
+  src: videos/guide/save-close.mp4
+  caption: A buffer with unsaved changes shows [+] and refuses to close. Ctrl-s saves it, and Space b c closes it.
+- page: buffer-list
+  src: videos/guide/buffer-list.mp4
+  caption: Space b b lists the open buffers. Type to filter, and press Tab for actions such as closing every hidden buffer.
+- page: directory-buffers
+  after: editing-entries
+  src: videos/guide/directory-edit.mp4
+  caption: Rename, delete and create files by editing their lines. :w lists the changes, and Enter makes them.
+- page: directory-buffers
+  after: applying-changes
+  src: videos/guide/directory-apply.mp4
+  caption: Deleting two lines and saving shows a plan. Esc cancels it, and Enter moves the files to the trash.
+- page: directory-buffers
+  after: display-settings
+  src: videos/guide/directory-display.mp4
+  caption: In a listing, a dot shows hidden files, ? shows the details, and Tab lists more actions, including the sort order.
+- page: directory-buffers
+  after: navigating-and-splitting
+  src: videos/guide/directory-move.mp4
+  caption: Move a file by cutting its line in one listing and pasting it into another, then saving that one.
+- page: directory-tree-sidebar
+  src: videos/guide/directory-tree.mp4
+  caption: Space d t shows the tree, Space d d finds the active file in it, and j, k, h, l and Enter move through it.
+- page: directory-tree-sidebar
+  after: tree-actions
+  src: videos/guide/tree-actions.mp4
+  caption: In the tree, v opens a file in a split, n creates one, r renames it, and d deletes it after you press y.
+- page: directory-tree-sidebar
+  after: width
+  src: videos/guide/tree-width.mp4
+  caption: Drag the tree's right border to change its width.
+- page: files-changed-outside-runyte
+  src: videos/guide/stale-file.mp4
+  caption: A shell command changes an open file. Its title says [STALE], Space b d compares it with the disk, and Space r reloads it.
+- page: comparing-two-files
+  src: videos/guide/compare-files.mp4
+  caption: Mark one file with :dt, open another and mark it too. The two then sit side by side and scroll together until :do.
+- page: opening-binary-files
+  src: videos/guide/binary-file.mp4
+  caption: Opening an audio file asks which program should open it. Enter takes the system's choice, and Esc leaves the file alone.
+- page: shell-pipes
+  src: videos/guide/shell-pipe.mp4
+  caption: ":pipe sort sorts the selected lines, :pipe tr changes their case, and u undoes one pipe at a time."
+- page: git
+  after: try-it-6
+  src: videos/guide/git-try.mp4
+  caption: List the changed files, stage two of them, write a commit message, commit with :w, and push.
+- page: git-keys
+  src: videos/guide/git-keys.mp4
+  caption: Press Space g to see the Git keys, then open the file's diff and the commit history. Ctrl-o goes back.
+- page: status-line-and-gutter
+  src: videos/guide/git-gutter.mp4
+  caption: The gutter marks added lines with +, changed lines with ~ and removed lines with -. The status line counts changed files.
+- page: changed-files-staging-and-committing
+  after: reading-the-changed-file-list
+  src: videos/guide/git-changes.mp4
+  caption: A file edited again after staging is listed twice. The staged row shows what the next commit takes, and the other row what it would leave out.
+- page: changed-files-staging-and-committing
+  after: staging
+  src: videos/guide/git-stage-hunk.mp4
+  caption: In a file's diff, Tab s stages only the hunk under the cursor.
+- page: changed-files-staging-and-committing
+  after: committing
+  src: videos/guide/git-commit.mp4
+  caption: Review what is staged with Tab i, write the message after Tab c, and commit it with :w.
+- page: changed-files-staging-and-committing
+  after: discarding
+  src: videos/guide/git-discard.mp4
+  caption: Select files and press Tab D to discard their changes. It asks first, because it cannot be undone.
+- page: diffs
+  src: videos/guide/git-diffs.mp4
+  caption: Space g d shows the unstaged changes, and Space g D shows the whole file side by side with what is staged.
+- page: branches
+  after: checking-out
+  src: videos/guide/git-checkout.mp4
+  caption: Select a branch and press Enter to check it out. The file beside the list is read again from that branch.
+- page: branches
+  after: creating-and-deleting-branches
+  src: videos/guide/git-branch-new.mp4
+  caption: Tab n creates a branch and switches to it. Tab D deletes one, and asks for its name if its commits are nowhere else.
+- page: branches
+  after: creating-a-worktree-from-a-branch
+  src: videos/guide/git-branch-worktree.mp4
+  caption: Tab w makes a worktree for the selected branch at the path you type.
+- page: worktrees
+  src: videos/guide/git-worktrees.mp4
+  caption: In a persistent session, Space g w lists the worktrees and Enter switches to one. Each has its own buffers and terminals.
+- page: worktrees
+  after: removing-a-worktree
+  src: videos/guide/git-worktree-remove.mp4
+  caption: Tab D removes a worktree after you confirm, and leaves its branch.
+- page: committed-comparisons
+  src: videos/guide/git-compare-tips.mp4
+  caption: Tab d on a branch lists the files that differ from yours. Enter shows one file's diff, and Tab d shows it side by side.
+- page: history-search-and-blame
+  after: commit-history
+  src: videos/guide/git-history.mp4
+  caption: Space g l lists the commits. Search it like any buffer, and press Enter to see a commit and its diff.
+- page: history-search-and-blame
+  after: commit-network
+  src: videos/guide/git-network.mp4
+  caption: Space g n draws the commits of every branch, Tab h keeps only what HEAD can reach, and Enter shows a commit.
+- page: history-search-and-blame
+  after: searching-commits
+  src: videos/guide/git-search.mp4
+  caption: Space g f searches commit messages with a preview, and Enter shows the commit.
+- page: history-search-and-blame
+  after: blame
+  src: videos/guide/git-blame.mp4
+  caption: Space g B shows who last changed each line. Enter opens that line's commit, and Ctrl-o goes back.
+- page: stashes
+  src: videos/guide/git-stash.mp4
+  caption: Put your tracked changes away with :git-stash-all, list the stashes with Space g t, and bring them back with Tab a, which keeps the stash.
+- page: reviewed-merges-and-conflicts
+  src: videos/guide/git-merge.mp4
+  caption: Tab m reviews a merge and a approves it. Tab C in the changed-file list then shows what will be committed, a opens the message, and :w commits.
+- page: reviewed-merges-and-conflicts
+  after: resolving-conflicts
+  src: videos/guide/git-conflicts.mp4
+  caption: Open a file in conflict, take one side for each region, save, mark it resolved with Tab r, and continue the merge.
+- page: fetch-pull-and-push
+  after: fetch-tab-f
+  src: videos/guide/git-fetch.mp4
+  caption: Tab f fetches, and the branch shows it is one commit behind. Tab p then pulls that commit.
+- page: fetch-pull-and-push
+  after: pull-tab-p
+  src: videos/guide/git-pull.mp4
+  caption: When both sides have new commits, Tab p offers to replay yours on top of the remote's.
+- page: fetch-pull-and-push
+  after: push-tab-p
+  src: videos/guide/git-push.mp4
+  caption: The first Tab P on a new branch pushes it and sets its upstream.
+- page: automatic-refresh
+  src: videos/guide/git-refresh.mp4
+  caption: Staging and committing from a terminal shows up in the changed-file list by itself.
+- page: background-operation-and-failures
+  after: a-project-outside-git
+  src: videos/guide/git-init.mp4
+  caption: Outside a repository, Git commands say so. Run git init in a terminal and the branch appears in the status line.

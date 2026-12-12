@@ -1,9 +1,9 @@
 # User guide videos
 
 `static/videos/guide/` holds the short clips shown in the user guide's First
-steps, Panes and Terminals chapters, and in the Custom key bindings sections on
-submodes and temporary modes. `data/guide_videos.yaml` says which page, and which heading in
-it, each clip goes under. `layouts/partials/guide/video.html` draws one.
+steps, Panes, Files and buffers, Git and Terminals chapters, and in the Custom
+key bindings sections on submodes and temporary modes. `data/guide_videos.yaml`
+says which page, and which heading in it, each clip goes under. `layouts/partials/guide/video.html` draws one.
 
 Each clip is 1920 × 1080, 30 fps, H.264/yuv420p and silent, with a WebP
 poster beside it taken from its title card.
@@ -50,6 +50,53 @@ poster beside it taken from its title card.
 | `terminal-emulation.mp4` | `vim src/sky.rs`, a few motions, `:q` |
 | `terminal-scrollback.mp4` | The wheel up and down, then `g g` and `g e` in review |
 | `terminal-mouse.mp4` | Clicks and the wheel in `vim` |
+| `files-try.mp4` | Files' Try it: `Space f`, `Tab`, `Space e`, `o`, `:w`, `Enter` twice, `Space b b` |
+| `file-keys.mp4` | `?` twice in a Markdown file, `Space E`, `Space b n`, `Space b c`, `Space ?` |
+| `finder.mp4` | `Space f`, a query, `Ctrl-n` with the preview, `Tab`, `Enter` (110 × 30) |
+| `finder-keys.mp4` | `Ctrl-v`, `Ctrl-s`, `Ctrl-t` twice, `Space` on an empty query (110 × 30) |
+| `finder-query.mp4` | Four queries: letters in order, two terms, a trailing `/`, a capital letter |
+| `finder-scopes.mp4` | `Space f`, `Space / a`, `Space / p` with ignored files under `target/` |
+| `open-links.mp4` | `g f` on a path and on a Markdown link, `Ctrl-o` |
+| `open-at-line.mp4` | `runyte +LINE:COLUMN` with two files, `Space b b` |
+| `save-close.mp4` | `o`, `Space b c` refused, `Ctrl-s`, `Space b c` |
+| `buffer-list.mp4` | `Space b b`, a filter, `Enter`, `Tab`, Close hidden buffers |
+| `directory-edit.mp4` | `c` on a name, `x d`, `o` for a file and a directory, `:w`, `Enter` |
+| `directory-apply.mp4` | `x x d`, `:w`, `Esc`, `u`, then the same again and `Enter` |
+| `directory-display.mp4` | `.` twice, `?`, `Tab` |
+| `directory-move.mp4` | `Space w v`, `Enter`, `x d` on the left, `p` on the right, `:w`, `Enter` |
+| `directory-tree.mp4` | `Space d t`, `Space d d`, `k k`, `Enter`, `Ctrl-w h`, `h`, `l`, `Space d t` |
+| `tree-actions.mp4` | `v`, `n`, `r`, `d`, `y` |
+| `tree-width.mp4` | Dragging the tree's border |
+| `stale-file.mp4` | `sed` in a terminal below the file, `Space b d`, `Space r` |
+| `compare-files.mp4` | `:dt`, `:open`, `:dt`, `Ctrl-d` twice, `g g`, `:do` (110 × 30) |
+| `binary-file.mp4` | `Enter` on an audio file, a program name, `Esc` |
+| `shell-pipe.mp4` | `x` five times, `:pipe sort`, `:pipe tr`, `u u` |
+| `git-try.mp4` | Git's Try it: `Space g g`, `x x`, `Tab s`, `Tab c`, `:w`, `Tab P` |
+| `git-keys.mp4` | The `Space g` hints, `d`, `Space g l`, `Ctrl-o` twice |
+| `git-gutter.mp4` | `o`, `A` and `x d` in a tracked file, `Ctrl-s` |
+| `git-changes.mp4` | `Space g g`, `Enter` on both rows of `src/sky.rs` |
+| `git-stage-hunk.mp4` | `Space g d`, `Ctrl-d`, `Tab s`, `Space g g` |
+| `git-commit.mp4` | `Tab i`, `Ctrl-o`, `Tab c`, a message, `:w` |
+| `git-discard.mp4` | `x x`, `Tab D`, `Enter` |
+| `git-diffs.mp4` | `Space g d`, `Space g D`, `Ctrl-d` twice, `g g`, `:do` (110 × 30) |
+| `git-checkout.mp4` | `Space g b`, `Enter`, with a file in the left pane (110 × 30) |
+| `git-branch-new.mp4` | `Tab n`, a name; `Tab D`, the name, `Enter` |
+| `git-branch-worktree.mp4` | `Tab w`, a path, `Enter`, `Space g b` |
+| `git-worktrees.mp4` | `Space g w`, `Enter` there and back, `Space b b` in each, in a persistent session |
+| `git-worktree-remove.mp4` | `Tab D`, `Enter`, `Space g b` |
+| `git-compare-tips.mp4` | `Tab d` on a branch, `Enter`, `Ctrl-o`, `Tab d` (110 × 30) |
+| `git-history.mp4` | `Space g l`, `/`, `Enter` |
+| `git-network.mp4` | `Space g n`, `Tab h`, `Enter` (110 × 30) |
+| `git-search.mp4` | `Space g f`, two queries, `Enter` (110 × 30) |
+| `git-blame.mp4` | `Space g B`, `8 G`, `Enter`, `Ctrl-o` (110 × 30) |
+| `git-stash.mp4` | `:git-stash-all`, `Space g t`, `Tab a`, `Space g g` |
+| `git-merge.mp4` | `Tab m`, `a`, `Space g g`, `Tab C`, `a`, `:w`, in a persistent session |
+| `git-conflicts.mp4` | `Space g c`, `Enter`, `Tab t`, `Tab n`, `Tab o`, `Ctrl-s`, `Tab r`, `a`, `Space g c`, `Tab c`, `a`, in a persistent session |
+| `git-fetch.mp4` | `Tab f`, `Tab p` |
+| `git-pull.mp4` | `Tab p` on a diverged branch, `Enter`, `Space g l` |
+| `git-push.mp4` | `Tab P` on a branch with no upstream |
+| `git-refresh.mp4` | `git add` and `git commit` in a terminal beside the list |
+| `git-init.mp4` | `Space g g`, `git init` in a terminal |
 
 ## Look
 
@@ -76,6 +123,18 @@ takes set `editor.zen_width: 56`, because at 80 columns the default 100 leaves
 Zen nothing to centre. Mouse gestures are SGR mouse reports; `manual.py` draws
 the pointer from the take's `ptr` track, with a soft ring while a button is
 down.
+
+The Files and Git takes use a few more settings. `prep` is a shell script
+that runs in Orbit before Runyte starts, to make branches, remotes, stashes and
+conflicts. It runs with a fixed date, so commit hashes and dates stay the same
+from one recording to the next. `extra_files` adds files, `refresh` turns on
+the automatic Git refresh, and `mux` starts a persistent session: switching
+between worktrees needs one, and in 0.5.0 the merge reviews are only drawn in
+one. The fixture also gives every file a fixed date and replaces
+`/etc/passwd`, so a listing's details never name the person recording. A take
+with `size=WIDE` runs at 110 × 30, because the Finder's and commit search's
+previews and side-by-side diffs need the room; `manual.py` reads the size from
+the recording and draws it at a smaller scale.
 
 The terminal edition of a release binary runs in a pseudo-terminal at 80 × 22
 in a small made-up Rust project, Orbit (`files.py`), with a neutral home
