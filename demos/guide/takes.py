@@ -439,5 +439,239 @@ def temporary():
     s.press(11.1,["g","g"],"g g")
     return dict(setup=at_line("README.md",7),score=s,dur=14.0,config=dict(extra=ONE_COMMAND))
 
+# ------------------------------------------------------------------ Terminals
+CB="\x1b[92;5u"                    # Ctrl-\ as the enhanced keyboard protocol sends it
+CLOCK="while sleep 1; do echo tick $((n+=1)); done"   # counts, so no clip shows when it was recorded
+def run(s,t,line,dt=.08):
+    """Type a shell line and press Enter; returns when the Enter is pressed."""
+    t=s.typ(t,line,dt); s.press(t+.25,[CR],"Enter"); return t+.25
+def in_terminal(path,*lines,wait=.6,pending=""):
+    """A file in the pane, a shell started over it, lines run in that shell, and pending typed at its prompt."""
+    def setup(c):
+        opened(path)(c); c.k(SP+"tn",1.2)
+        for line in lines: c.k(line+CR,wait)
+        if pending: c.k(pending,.4)
+    return setup
+
+@scene
+def terminals_try():
+    s=Manual(title="Terminals",sub="try it")
+    s.step(1.4,"Space t n starts a shell in this pane",1)
+    s.press(1.8,[SP,"t","n"],"Space t n")
+    s.step(3.4,"Run something with a lot of output",2)
+    run(s,3.9,"git log --stat")
+    s.step(6.6,"Ctrl-\\ twice freezes it for review",3)
+    s.press(7.1,[CB],"Ctrl-\\"); s.press(8.1,[CB],"Ctrl-\\")
+    s.ring_text(8.4,10.0,0,"[review]")
+    s.step(10.2,"Search it with /, like a file",3)
+    s.press(10.7,["/"],"/"); s.typ(11.1,"comet",.14); s.press(12.2,[CR],"Enter")
+    s.press(13.2,["n"],"n")
+    s.step(14.4,"i types in the shell again",4)
+    s.press(14.9,["i"],"i")
+    s.step(16.2,"Ctrl-\\, then Space t q shows the file",5)
+    s.press(16.7,[CB],"Ctrl-\\"); s.press(17.5,[SP,"t","q"],"Space t q")
+    s.step(19.4,"Space t t lists terminals",6)
+    s.press(19.9,[SP,"t","t"],"Space t t"); s.press(21.6,[CR],"Enter")
+    s.step(23.2,"Ctrl-w t opens a floating terminal",7)
+    s.press(23.7,[CW,"t"],"Ctrl-w t")
+    s.step(26.4,"Press it again to hide it",7)
+    s.press(26.9,[CW,"t"],"Ctrl-w t")
+    return dict(setup=opened("src/sky.rs"),score=s,dur=29.5)
+
+@scene
+def terminal_keys():
+    s=Manual(title="Terminal keys")
+    s.step(1.4,"Space t lists the terminal commands")
+    s.press(1.8,[SP,"t"],"Space t",life=3.0)
+    s.press(4.8,[ESC],"Esc")
+    s.step(5.6,"Space t r gives the terminal a name")
+    s.press(6.1,[SP,"t","r"],"Space t r"); s.typ(7.3,"planets",.12); s.press(8.4,[CR],"Enter")
+    s.ring_text(8.7,10.4,0,"planets")
+    s.step(10.6,"In review, g w labels words. Type one")
+    s.press(11.1,[CB],"Ctrl-\\"); s.press(11.9,["g","w"],"g w",life=2.4)
+    s.press(14.4,[LABEL],LABEL)
+    s.step(15.8,"v e selects the word, and y copies it")
+    s.press(16.3,["v"],"v"); s.press(17.0,["e"],"e"); s.press(18.0,["y"],"y")
+    s.step(19.2,"p types it at the program's prompt")
+    s.press(19.7,["p"],"p"); s.press(21.0,[CR],"Enter")
+    return dict(setup=lambda c:(in_terminal("src/sky.rs","ls",pending="ls ")(c),c.k(CB,.4),quiet(c)),score=s,dur=24.0)
+LABEL="h"    # the label g w gives examples, read from a recording
+
+@scene
+def terminal_start():
+    s=Manual(title="Starting a terminal")
+    s.step(1.4,"Start one in the file's directory")
+    s.press(1.8,[":"],":"); t=s.typ(2.2,"terminal-file-directory",.07); s.press(t+.3,[CR],"Enter")
+    s.ring_text(t+.8,t+2.6,1,"src $")
+    run(s,t+2.0,"ls")
+    s.step(7.6,"Space t q shows the file again")
+    s.press(8.1,[CB],"Ctrl-\\"); s.press(8.9,[SP,"t","q"],"Space t q")
+    s.step(10.6,"Tab t in an explorer starts one there")
+    s.press(11.1,[SP,"e"],"Space e"); s.press(12.6,["\t"],"Tab"); s.press(14.0,["t"],"t")
+    run(s,15.6,"pwd")
+    return dict(setup=opened("src/sky.rs"),score=s,dur=19.0)
+
+@scene
+def floating_terminals():
+    s=Manual(title="Floating terminals")
+    s.step(1.4,"Ctrl-w t opens a floating terminal",1)
+    s.press(1.8,[CW,"t"],"Ctrl-w t")
+    run(s,3.0,CLOCK,.05)
+    s.step(6.8,"Ctrl-w t hides it. It keeps running",2)
+    s.press(7.3,[CW,"t"],"Ctrl-w t")
+    s.step(9.4,"Press it again to bring it back",2)
+    s.press(9.9,[CW,"t"],"Ctrl-w t")
+    s.step(11.8,"Space t N opens another one",3)
+    s.press(12.3,[CB],"Ctrl-\\"); s.press(13.0,[SP,"t","N"],"Space t N")
+    s.step(15.0,"Space t c cycles through them",4)
+    s.press(15.5,[CB],"Ctrl-\\"); s.press(16.2,[SP,"t","c"],"Space t c")
+    s.ring_text(16.6,18.4,2,"#1")
+    s.step(18.8,"Space t q hides each one",5)
+    s.press(19.3,[CB],"Ctrl-\\"); s.press(20.0,[SP,"t","q"],"Space t q")
+    s.press(21.2,[CB],"Ctrl-\\"); s.press(21.9,[SP,"t","q"],"Space t q")
+    return dict(setup=opened("src/sky.rs"),score=s,dur=24.5)
+
+@scene
+def terminal_modes():
+    s=Manual(title="Terminal modes")
+    s.step(1.4,"In Insert, every key goes to the program",1)
+    s.ring_text(1.6,4.0,0,"[insert]")
+    s.step(4.4,"Ctrl-\\ gives the keys to Runyte",2)
+    s.press(4.9,[CB],"Ctrl-\\")
+    s.step(8.2,"Ctrl-\\ again freezes a copy to review",3)
+    s.press(8.7,[CB],"Ctrl-\\")
+    s.ring_text(9.0,11.4,0,"[review] [new output]")
+    s.step(12.0,"i goes back to Insert and the live screen",4)
+    s.press(12.5,["i"],"i")
+    s.press(15.0,["\x03"],"Ctrl-c")
+    return dict(setup=in_terminal("src/sky.rs",CLOCK,wait=2.2),score=s,dur=17.5)
+
+@scene
+def terminal_review():
+    s=Manual(title="Review mode")
+    s.step(1.4,"Ctrl-\\ twice to review the output",1)
+    s.press(1.8,[CB],"Ctrl-\\"); s.press(2.6,[CB],"Ctrl-\\")
+    s.step(4.0,"Search for a path, and y copies it",2)
+    s.press(4.5,["/"],"/"); s.typ(4.9,"src/sky.rs",.1); s.press(6.2,[CR],"Enter"); s.press(7.4,["y"],"y")
+    s.step(8.6,"p types it at the program's prompt",3)
+    s.press(9.1,["p"],"p"); s.press(10.6,[CR],"Enter")
+    s.step(12.2,"g f opens the path that is selected",4)
+    s.press(12.7,[CB],"Ctrl-\\"); s.press(13.4,[CB],"Ctrl-\\")
+    s.press(14.2,["/"],"/"); s.typ(14.6,"src/planet.rs",.09); s.press(16.1,[CR],"Enter")
+    s.press(17.3,["g","f"],"g f")
+    return dict(setup=in_terminal("src/sky.rs","grep -n Planet src/*.rs",pending="wc -l "),score=s,dur=20.5)
+
+@scene
+def terminal_output():
+    s=Manual(title="Moving text in and out")
+    s.step(1.4,"Space t y copies the output",1)
+    s.press(1.8,[CB],"Ctrl-\\"); s.press(2.5,[SP,"t","y"],"Space t y")
+    s.step(4.4,"In the copy, % and s select every match",2)
+    s.press(4.9,["%"],"%"); s.press(5.6,["s"],"s"); s.typ(6.1,"the",.14); s.press(6.9,[CR],"Enter")
+    s.step(8.8,"Alt-o goes back to the terminal",3)
+    s.press(9.3,[ESC],"Esc"); s.press(9.9,["\x1bo"],"Alt-o")
+    return dict(setup=in_terminal("src/sky.rs","git log --oneline"),score=s,dur=12.5)
+
+@scene
+def terminal_send():
+    s=Manual(title="Moving text in and out",sub="write a prompt in a buffer")
+    s.step(1.4,"Space b n, then write in it",1)
+    s.press(1.8,[SP,"b","n"],"Space b n"); s.press(3.0,["i"],"i")
+    s.typ(3.5,"git log --oneline -3",.09)
+    s.step(6.0,"Esc, so nothing is selected",2)
+    s.press(6.5,[ESC],"Esc")
+    s.step(7.6,":terminal-send 2 pastes it into terminal 2",3)
+    s.press(8.1,[":"],":"); t=s.typ(8.5,"terminal-send 2",.09); s.press(t+.3,[CR],"Enter")
+    s.step(11.8,"Go to the terminal and press Enter",4)
+    s.press(12.3,[CW,"l"],"Ctrl-w l"); s.press(13.6,[CR],"Enter")
+    def setup(c):
+        opened("src/sky.rs")(c); c.k(SP+"tn",1.2); c.k(CB,.4); c.k(SP+"tq",.6)    # terminal 1, out of sight
+        c.k(CW+"v",.5); c.k(SP+"tn",1.2); c.k(CW+"h",.5); quiet(c)
+    return dict(setup=setup,score=s,dur=16.5)
+
+@scene
+def terminal_sessions():
+    s=Manual(title="Managing terminal sessions")
+    s.step(1.4,"Space t q shows the file again",1)
+    s.press(1.8,[CB],"Ctrl-\\"); s.press(2.5,[SP,"t","q"],"Space t q")
+    s.step(5.0,"Space t t and Enter bring it back",2)
+    s.press(5.5,[SP,"t","t"],"Space t t"); s.press(7.0,[CR],"Enter")
+    s.step(9.6,"When it exits, the file comes back",3)
+    s.press(10.1,["\x03"],"Ctrl-c"); run(s,11.0,"exit",.14)
+    return dict(setup=in_terminal("src/sky.rs",CLOCK,wait=2.2),score=s,dur=15.0)
+
+@scene
+def terminal_list():
+    s=Manual(title="The terminal list")
+    s.step(1.4,"Space t t lists the terminals",1)
+    s.press(1.8,[SP,"t","t"],"Space t t")
+    s.step(3.6,"Ctrl-n and Ctrl-p move through them",2)
+    s.press(4.1,["\x0e"],"Ctrl-n"); s.press(5.0,["\x10"],"Ctrl-p")
+    s.step(5.8,"Tab lists what you can do with one",3)
+    s.press(6.3,["\t"],"Tab")
+    s.step(8.4,"Float shows it in a floating pane",4)
+    s.press(8.9,["\x1b[A"],"Up"); s.press(10.2,[CR],"Enter")
+    def named(name): return SP+"tr"+name+CR
+    def setup(c):
+        in_terminal("src/sky.rs","ls src")(c); c.k(CB,.4); c.k(named("files"),.6); c.k(SP+"tq",.6)
+        c.k(SP+"tn",1.2); c.k(CLOCK+CR,1.0); c.k(CB,.4); c.k(named("count"),.6); c.k(SP+"tq",.6); quiet(c)
+    return dict(setup=setup,score=s,dur=13.5)
+
+@scene
+def terminal_numbers():
+    s=Manual(title="Numbers and titles")
+    s.step(1.4,"The title shows the number and the name")
+    s.ring_text(1.6,3.6,0,"#1"); s.ring_text(1.6,3.6,0,"#2")
+    s.step(4.0,"When terminal 1 exits, its number is free")
+    s.press(4.4,[CW,"h"],"Ctrl-w h"); run(s,5.4,"exit",.14)
+    s.step(7.6,"A new one takes the lowest free number")
+    s.press(8.1,[SP,"t","n"],"Space t n")
+    s.ring_text(8.9,10.6,0,"#1")
+    s.step(11.0,"Space t r gives it a name of your own")
+    s.press(11.5,[CB],"Ctrl-\\"); s.press(12.2,[SP,"t","r"],"Space t r"); s.typ(13.3,"tests",.12); s.press(14.2,[CR],"Enter")
+    s.ring_text(14.5,16.4,0,"tests")
+    def setup(c):
+        opened("src/sky.rs")(c); c.k(SP+"tn",1.2); c.k(CW+"v",.5); c.k(SP+"tn",1.2); c.k(CB,.4); c.k("i",.4)
+    return dict(setup=setup,score=s,dur=17.5)
+
+@scene
+def terminal_emulation():
+    s=Manual(title="Emulation",sub="full-screen programs")
+    s.step(1.4,"Full-screen programs run as they would anywhere")
+    run(s,1.9,"vim src/sky.rs",.1)
+    s.press(4.6,["j"]*6,"j",dt=.12); s.press(6.2,["w"],"w"); s.press(6.8,["w"],"w")
+    s.step(8.2,"When it quits, the shell's screen comes back")
+    s.press(8.7,[":"],":"); s.typ(9.1,"q",.1); s.press(9.6,[CR],"Enter")
+    return dict(setup=in_terminal("src/sky.rs","git log --oneline -4"),score=s,dur=12.5)
+
+WHEEL_UP,WHEEL_DOWN=64,65
+def wheel(s,t,n,b,x=40,y=10,dt=.12):
+    for i in range(n): s.mouse(t+i*dt,x,y,b); s.at(t+i*dt,x,y)
+    return t+n*dt
+
+@scene
+def terminal_scrollback():
+    s=Manual(title="Scrollback")
+    s.step(1.4,"The mouse wheel scrolls back through history")
+    approach(s,1.4,60,16,40,10); wheel(s,2.2,8,WHEEL_UP)
+    s.ring_text(3.4,5.4,0,"↑")
+    s.step(5.8,"Scroll down again to the live screen")
+    wheel(s,6.3,8,WHEEL_DOWN)
+    s.step(8.4,"In review, g g goes to the oldest row")
+    s.press(8.9,[CB],"Ctrl-\\"); s.press(9.6,[CB],"Ctrl-\\"); s.press(10.5,["g","g"],"g g")
+    s.step(12.2,"g e goes back to the newest")
+    s.press(12.7,["g","e"],"g e")
+    return dict(setup=in_terminal("src/sky.rs","git log --stat"),score=s,dur=15.5)
+
+@scene
+def terminal_mouse():
+    s=Manual(title="Mouse and colours")
+    s.step(1.4,"When a program asks for the mouse, clicks go to it")
+    approach(s,1.4,60,4,15,9); s.mouse(2.3,15,9,0); s.mouse(2.45,15,9,0,True); s.at(2.45,15,9,1); s.at(2.6,15,9)
+    approach(s,3.6,15,9,22,15); s.mouse(4.5,22,15,0); s.mouse(4.65,22,15,0,True); s.at(4.65,22,15,1); s.at(4.8,22,15)
+    s.step(6.0,"So does the wheel")
+    wheel(s,6.5,6,WHEEL_DOWN,22,15,.18)
+    return dict(setup=in_terminal("src/sky.rs","vim src/sky.rs",wait=1.0),score=s,dur=10.5)
+
 if __name__=="__main__":
     n=sys.argv[1]; d=TAKES[n](); take(n,d["setup"],d["score"],d["dur"],d.get("shell",False),d.get("config"))

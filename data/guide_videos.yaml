@@ -91,3 +91,53 @@
   after: temporary-modes
   src: videos/guide/temporary.mp4
   caption: x enters Select for a moment, and j returns to Normal before it moves. In Insert, Ctrl-o runs one Normal command, g g, and comes back.
+- page: terminals
+  after: try-it-4
+  src: videos/guide/terminals-try.mp4
+  caption: Start a shell with Space t n, review its output with Ctrl-\ twice and search it with /, leave with Space t q, come back with Space t t, and toggle a floating terminal with Ctrl-w t.
+- page: terminal-keys
+  src: videos/guide/terminal-keys.mp4
+  caption: Space t lists the terminal commands and Space t r names a terminal. In review, g w jumps to a word, v e selects it, y copies it and p types it at the prompt.
+- page: starting-a-terminal
+  src: videos/guide/terminal-start.mp4
+  caption: :terminal-file-directory starts a shell in the file's directory, and Tab t in an explorer starts one in the directory it shows.
+- page: starting-a-terminal
+  after: floating-terminals
+  src: videos/guide/floating-terminals.mp4
+  caption: Ctrl-w t shows and hides a floating terminal while its program runs. Space t N opens another, Space t c cycles through them and Space t q hides one.
+- page: terminal-modes
+  src: videos/guide/terminal-modes.mp4
+  caption: In Insert the keys go to the program. Ctrl-\ gives them to Runyte while the screen keeps updating, Ctrl-\ again freezes a copy to review, and i goes back.
+- page: terminal-modes
+  after: review-mode
+  src: videos/guide/terminal-review.mp4
+  caption: In review, search for a path and copy it with y, and p types it at the program's prompt. g f opens a selected path.
+- page: moving-text-in-and-out
+  src: videos/guide/terminal-output.mp4
+  caption: Space t y copies a terminal's output into a read-only buffer, where s selects every match. Alt-o goes back to the terminal.
+- page: moving-text-in-and-out
+  after: try-it-5
+  src: videos/guide/terminal-send.mp4
+  caption: Write a command in a scratch buffer, send it to terminal 2 with :terminal-send 2, and press Enter in the terminal.
+- page: managing-terminal-sessions
+  src: videos/guide/terminal-sessions.mp4
+  caption: Space t q shows the file again while the program keeps running, Space t t and Enter bring the terminal back, and when the program exits the pane shows the file.
+- page: managing-terminal-sessions
+  after: the-terminal-list
+  src: videos/guide/terminal-list.mp4
+  caption: Space t t lists the terminals. Tab lists what you can do with one, and Float shows it in a floating pane.
+- page: managing-terminal-sessions
+  after: numbers-and-titles
+  src: videos/guide/terminal-numbers.mp4
+  caption: Each title shows the terminal's number and name. A new terminal takes the lowest free number, and Space t r gives it a name.
+- page: emulation-and-limits
+  src: videos/guide/terminal-emulation.mp4
+  caption: vim runs full screen in a terminal, in its own colours, and the shell's screen comes back when it quits.
+- page: emulation-and-limits
+  after: scrollback
+  src: videos/guide/terminal-scrollback.mp4
+  caption: The mouse wheel scrolls back through a terminal's history, and the title shows how far. In review, g g goes to the oldest row and g e to the newest.
+- page: emulation-and-limits
+  after: mouse-and-colours
+  src: videos/guide/terminal-mouse.mp4
+  caption: vim asks for the mouse, so clicks move its cursor and the wheel scrolls its text.

@@ -1,8 +1,8 @@
 # User guide videos
 
 `static/videos/guide/` holds the short clips shown in the user guide's First
-steps and Panes chapters, and in the Custom key bindings sections on submodes
-and temporary modes. `data/guide_videos.yaml` says which page, and which heading in
+steps, Panes and Terminals chapters, and in the Custom key bindings sections on
+submodes and temporary modes. `data/guide_videos.yaml` says which page, and which heading in
 it, each clip goes under. `layouts/partials/guide/video.html` draws one.
 
 Each clip is 1920 × 1080, 30 fps, H.264/yuv420p and silent, with a WebP
@@ -36,6 +36,20 @@ poster beside it taken from its title card.
 | `compact.mp4` | `Space o o`, Pane style, compact, `Ctrl-o` |
 | `submode.mp4` | The guide's `delete-pending` operator: `d w`, `d d`, `d Esc` |
 | `temporary.mp4` | `x`, `x`, `j`; then `i`, `Ctrl-o`, `g g` with the guide's one-command binding |
+| `terminals-try.mp4` | Terminals' Try it: `Space t n`, `git log --stat`, `Ctrl-\` twice, `/comet`, `n`, `i`, `Ctrl-\`, `Space t q`, `Space t t`, `Enter`, `Ctrl-w t` twice |
+| `terminal-keys.mp4` | The `Space t` hints, `Space t r`, then in review `g w`, `v e`, `y`, `p` |
+| `terminal-start.mp4` | `:terminal-file-directory`, `Space t q`, `Tab t` in an explorer |
+| `floating-terminals.mp4` | `Ctrl-w t` three times, `Space t N`, `Space t c`, `Space t q` twice |
+| `terminal-modes.mp4` | A counting loop in Insert, live Normal and review, then `i` and `Ctrl-c` |
+| `terminal-review.mp4` | Review: `/src/sky.rs`, `y`, `p`; `/src/planet.rs`, `g f` |
+| `terminal-output.mp4` | `Space t y`, `%`, `s the`, `Alt-o` |
+| `terminal-send.mp4` | A command written in `Space b n`, `:terminal-send 2`, `Enter` in the terminal |
+| `terminal-sessions.mp4` | `Space t q` while a loop runs, `Space t t`, `Enter`, `Ctrl-c`, `exit` |
+| `terminal-list.mp4` | `Space t t`, `Ctrl-n`, `Ctrl-p`, `Tab`, Float |
+| `terminal-numbers.mp4` | Two terminals, `exit` in the first, `Space t n` takes number 1 again, `Space t r` |
+| `terminal-emulation.mp4` | `vim src/sky.rs`, a few motions, `:q` |
+| `terminal-scrollback.mp4` | The wheel up and down, then `g g` and `g e` in review |
+| `terminal-mouse.mp4` | Clicks and the wheel in `vim` |
 
 ## Look
 
@@ -53,7 +67,11 @@ caption talks about it.
 A take can add settings with `config` (see `fixture.build`): `editor` lines
 go under `editor:`, `extra` adds top-level sections such as `keys` and
 `modes`, and `writable` lets the settings page save. The submode takes use the
-Custom key bindings chapter's own examples, so change them together. The Panes
+Custom key bindings chapter's own examples, so change them together. The Terminals
+takes run real commands in the take's shell, so the fixture commits Orbit with
+fixed dates, the shell runs with `TZ=UTC`, and the takes that need a running
+program use a loop that counts rather than a clock: nothing on screen gives
+away when or where a clip was recorded. The Panes
 takes set `editor.zen_width: 56`, because at 80 columns the default 100 leaves
 Zen nothing to centre. Mouse gestures are SGR mouse reports; `manual.py` draws
 the pointer from the take's `ptr` track, with a soft ring while a button is
