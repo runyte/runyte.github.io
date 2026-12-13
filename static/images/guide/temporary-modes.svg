@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 345" width="760" height="345" role="img" aria-labelledby="t d">
+<title id="t">Two temporary modes</title>
+<desc id="d">temporary: true keeps Select while you add lines and ends before a motion. temporary: command runs one Normal command and returns to Insert.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#a0a0a0"/></marker></defs>
+<style>text{font-family:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;fill:#e4e4e4}.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}.s{font-size:13.5px;fill:#a0a0a0}.b{font-weight:600;fill:#f7f7f7;font-size:16px}.k{font-weight:600}.l{stroke:#a0a0a0;stroke-width:1.6;fill:none;marker-end:url(#a)}.d{stroke-dasharray:5 5}</style>
+<rect x=".5" y=".5" width="759" height="344" rx="12" fill="#131313" stroke="#262626"/>
+<text x="30" y="36" text-anchor="start" class="b m">temporary: true</text>
+<text x="730" y="36" text-anchor="end" class="s">lasts while you add lines</text>
+<rect x="30" y="64" width="150" height="74" rx="10" fill="#1e1e1e" stroke="#3a3a3a"/>
+<text x="105" y="96" text-anchor="middle" class="b">Normal</text>
+<text x="105" y="118" text-anchor="middle" class="s">you move around</text>
+<rect x="305" y="64" width="150" height="74" rx="10" fill="#171717" stroke="#3a3a3a" stroke-dasharray="6 5"/>
+<text x="380" y="96" text-anchor="middle" class="b">Select</text>
+<text x="380" y="118" text-anchor="middle" class="s">x adds a line</text>
+<rect x="580" y="64" width="150" height="74" rx="10" fill="#1e1e1e" stroke="#3a3a3a"/>
+<text x="655" y="96" text-anchor="middle" class="b">Normal</text>
+<text x="655" y="118" text-anchor="middle" class="s">then j moves down</text>
+<path class="l" d="M180 101H303"/>
+<rect x="227.0" y="64" width="28" height="28" rx="6" fill="#2b2b2b" stroke="#5a5a5a"/>
+<text x="241" y="83" text-anchor="middle" class="m k">x</text>
+<path class="l" d="M455 101H578"/>
+<rect x="502.0" y="64" width="28" height="28" rx="6" fill="#2b2b2b" stroke="#5a5a5a"/>
+<text x="516" y="83" text-anchor="middle" class="m k">j</text>
+<text x="516" y="128" text-anchor="middle" class="s">any motion</text>
+<text x="30" y="205" text-anchor="start" class="b m">temporary: command</text>
+<text x="730" y="205" text-anchor="end" class="s">lasts for one command</text>
+<rect x="30" y="233" width="150" height="74" rx="10" fill="#1e1e1e" stroke="#3a3a3a"/>
+<text x="105" y="265" text-anchor="middle" class="b">Insert</text>
+<text x="105" y="287" text-anchor="middle" class="s">you are typing</text>
+<rect x="305" y="233" width="150" height="74" rx="10" fill="#171717" stroke="#3a3a3a" stroke-dasharray="6 5"/>
+<text x="380" y="265" text-anchor="middle" class="b">Normal</text>
+<text x="380" y="287" text-anchor="middle" class="s">waits for one</text>
+<rect x="580" y="233" width="150" height="74" rx="10" fill="#1e1e1e" stroke="#3a3a3a"/>
+<text x="655" y="265" text-anchor="middle" class="b">Insert</text>
+<text x="655" y="287" text-anchor="middle" class="s">at the top, typing</text>
+<path class="l" d="M180 270H303"/>
+<rect x="206.0" y="233" width="70" height="28" rx="6" fill="#2b2b2b" stroke="#5a5a5a"/>
+<text x="241" y="252" text-anchor="middle" class="m k">Ctrl-o</text>
+<path class="l" d="M455 270H578"/>
+<rect x="494.5" y="233" width="43" height="28" rx="6" fill="#2b2b2b" stroke="#5a5a5a"/>
+<text x="516" y="252" text-anchor="middle" class="m k">g g</text>
+<text x="516" y="297" text-anchor="middle" class="s">the command</text>
+</svg>

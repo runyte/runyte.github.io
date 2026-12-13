@@ -32,6 +32,13 @@ def import_docs(repository, destination, assets):
             chapter_body = (repository / chapter_path).read_text(encoding="utf-8").split("<!-- navigation -->")[0].rstrip()
             chapter_title = chapter_body.splitlines()[0][3:]
             source_paths[chapter_title] = chapter_path
+            # `<!-- file: PATH -->` shows a whole file of the editor repository,
+            # so the guide never carries a second copy of it.
+            chapter_body = re.sub(
+                r"^<!-- file: (\S+) -->$",
+                lambda match: "```yaml\n" + (repository / match[1]).read_text(encoding="utf-8").rstrip() + "\n```",
+                chapter_body, flags=re.MULTILINE,
+            )
             # Chapter links become guide anchors, preserving the existing routes.
             for target in chapters:
                 chapter_body = chapter_body.replace("](" + target + "#", "](#")

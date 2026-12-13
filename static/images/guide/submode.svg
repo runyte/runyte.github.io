@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" aria-labelledby="t d">
+<title id="t">A key that waits: d, then w</title>
+<desc id="d">In Normal mode, d enters the submode delete-pending. There w or d d selects text, then after-each cuts it and enters Normal. Esc goes back without deleting.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#a0a0a0"/></marker></defs>
+<style>text{font-family:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;fill:#e4e4e4}.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}.s{font-size:13.5px;fill:#a0a0a0}.b{font-weight:600;fill:#f7f7f7;font-size:16px}.k{font-weight:600}.l{stroke:#a0a0a0;stroke-width:1.6;fill:none;marker-end:url(#a)}.d{stroke-dasharray:5 5}</style>
+<rect x=".5" y=".5" width="759" height="329" rx="12" fill="#131313" stroke="#262626"/>
+<rect x="30" y="60" width="170" height="90" rx="10" fill="#1e1e1e" stroke="#3a3a3a"/>
+<text x="115" y="100" text-anchor="middle" class="b">Normal mode</text>
+<text x="115" y="124" text-anchor="middle" class="m s">NOR</text>
+<rect x="330" y="60" width="400" height="240" rx="10" fill="#171717" stroke="#3a3a3a" stroke-dasharray="6 5"/>
+<text x="350" y="90" text-anchor="start" class="b">Submode delete-pending</text>
+<text x="710" y="90" text-anchor="end" class="m s">DEL</text>
+<rect x="350" y="108" width="165" height="170" rx="10" fill="#1e1e1e" stroke="#3a3a3a"/>
+<text x="432" y="134" text-anchor="middle" class="b">It waits</text>
+<text x="432" y="155" text-anchor="middle" class="s">a key selects text</text>
+<rect x="371.0" y="174" width="28" height="28" rx="6" fill="#2b2b2b" stroke="#5a5a5a"/>
+<text x="385" y="193" text-anchor="middle" class="m k">w</text>
+<text x="412" y="193" text-anchor="start">the word</text>
+<rect x="371.0" y="214" width="28" height="28" rx="6" fill="#2b2b2b" stroke="#5a5a5a"/>
+<text x="385" y="233" text-anchor="middle" class="m k">d</text>
+<text x="412" y="233" text-anchor="start">the line</text>
+<rect x="565" y="108" width="145" height="170" rx="10" fill="#1e1e1e" stroke="#3a3a3a"/>
+<text x="637" y="134" text-anchor="middle" class="b m">after-each</text>
+<text x="637" y="155" text-anchor="middle" class="s">runs by itself</text>
+<text x="637" y="193" text-anchor="middle">1. cut it</text>
+<text x="637" y="226" text-anchor="middle">2. go back</text>
+<text x="637" y="245" text-anchor="middle">to Normal</text>
+<path class="l" d="M200 88H328"/>
+<rect x="250.0" y="50" width="28" height="28" rx="6" fill="#2b2b2b" stroke="#5a5a5a"/>
+<text x="264" y="69" text-anchor="middle" class="m k">d</text>
+<path class="l" d="M515 205H563"/>
+<path class="l" d="M637 60V28H115V58"/>
+<text x="376" y="21" text-anchor="middle" class="s">the text is deleted, and you are back in Normal</text>
+<path class="l d" d="M348 250H115V152"/>
+<rect x="206.0" y="236" width="52" height="28" rx="6" fill="#2b2b2b" stroke="#5a5a5a"/>
+<text x="232" y="255" text-anchor="middle" class="m k">Esc</text>
+<text x="232" y="286" text-anchor="middle" class="s">back, nothing deleted</text>
+</svg>

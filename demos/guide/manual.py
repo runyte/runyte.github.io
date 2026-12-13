@@ -5,8 +5,12 @@ without the camera shake: the camera stays still unless a take asks it to
 lean in, and a mode badge shows the editing mode read from the status line.
 """
 import sys; sys.dont_write_bytecode=True
+import json, base64, os
+from pathlib import Path
+if __name__=="__main__":     # a take's terminal size, which kit reads as it loads
+    size=json.loads((Path(__file__).resolve().parent/f"{sys.argv[1]}.json").read_text()).get("size",[80,22])
+    os.environ.update(COLS=str(size[0]),ROWS=str(size[1]))
 from kit import *
-import json, base64
 HERE=lab.HERE; FPS=30
 WH=868; WW=round(WH*TW/TH); WX=(W-WW)/2; WY=30     # the window at rest
 BAND=WY+WH+22                                        # top of the caption band
