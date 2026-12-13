@@ -8,8 +8,9 @@
 {{- $sources := dict .sourcePath "/docs/user-guide/" -}}
 {{- $used := dict -}}
 {{- $pendingLines := slice -}}
+{{- $parent := "" -}}
 {{- $group := "" -}}
-{{- $current := dict "id" "" "title" "User guide" "level" 1 "group" "" "path" "user-guide" "url" "/docs/user-guide/" -}}
+{{- $current := dict "id" "" "title" "User guide" "level" 1 "group" "" "parent" "" "path" "user-guide" "url" "/docs/user-guide/" -}}
 {{- $lines := slice -}}
 {{- $references := slice -}}
 {{- $fence := "" -}}
@@ -66,11 +67,14 @@
       {{- $pendingLines = slice -}}
       {{- if eq $level 2 -}}
         {{- $group = $id -}}
+        {{- /* A chapter inside another one, such as a part of Custom key bindings. */ -}}
+        {{- $parent = "" -}}
+        {{- with index ($source.parents | default dict) $text }}{{ $parent = anchorize . }}{{ end -}}
         {{- with index $source.sourcePaths $text }}{{ $sourcePath = . }}{{ end -}}
       {{- end -}}
       {{- $route := printf "user-guide/%s" $id -}}
       {{- if and (eq $level 3) $group }}{{ $route = printf "user-guide/%s/%s" $group $id }}{{ end -}}
-      {{- $current = dict "id" $id "title" $text "level" $level "group" $group "path" $route "url" (printf "/docs/%s/" $route) -}}
+      {{- $current = dict "id" $id "title" $text "level" $level "group" $group "parent" $parent "path" $route "url" (printf "/docs/%s/" $route) -}}
       {{- if and (eq $level 2) $source.sourcePaths -}}
         {{- $sources = merge $sources (dict $sourcePath $current.url) -}}
       {{- end -}}

@@ -24,7 +24,12 @@ def import_docs(repository, destination, assets):
         if not (repository / source).exists():
             source = "docs/user-guide.md"
         content = (repository / source).read_text(encoding="utf-8")
-        chapters = re.findall(r"^- \[.*?\]\(([^)]+)\)$", content, re.MULTILINE) if source != "docs/user-guide.md" else []
+        # An indented entry of the contents belongs to the chapter above it.
+        entries = re.findall(r"^(  )?- \[.*?\]\(([^)]+)\)$", content, re.MULTILINE) if source != "docs/user-guide.md" else []
+        chapters = [chapter for _, chapter in entries]
+        nested = {chapter for indent, chapter in entries if indent}
+        parents = {}
+        parent_title = None
         source_paths = {}
         bodies = []
         for chapter in chapters:
@@ -32,6 +37,10 @@ def import_docs(repository, destination, assets):
             chapter_body = (repository / chapter_path).read_text(encoding="utf-8").split("<!-- navigation -->")[0].rstrip()
             chapter_title = chapter_body.splitlines()[0][3:]
             source_paths[chapter_title] = chapter_path
+            if chapter in nested:
+                parents[chapter_title] = parent_title
+            else:
+                parent_title = chapter_title
             # `<!-- file: PATH -->` shows a whole file of the editor repository,
             # so the guide never carries a second copy of it.
             chapter_body = re.sub(
@@ -56,6 +65,7 @@ def import_docs(repository, destination, assets):
             "sourceRef": revision,
             "lastmod": git("log", "-1", "--format=%cI", "--", "docs/user-guide", "docs/user-guide.md"),
             "sourcePaths": source_paths,
+            "parents": parents,
         }
         if filename == "user-guide.md":
             # Hugo splits this single source into pages on every rebuild.

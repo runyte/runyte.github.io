@@ -7,22 +7,7 @@
       <nav class="guide-toc" aria-label="User guide contents">
         <ol>
           {{ range $navigation }}
-            {{ if le .level 2 }}
-              {{ $link := printf `<a href="%s"%s>%s</a>` (.url | relURL) (cond (eq $page.RelPermalink (.url | relURL)) ` aria-current="page"` "") (cond (eq .level 1) "Introduction" (.title | htmlEscape)) }}
-              {{ $chapter := .id }}
-              {{ $children := where (where $navigation "level" 3) "group" .id }}
-              <li>
-                {{ with $children }}
-                  {{/* The arrow folds the chapter; its title stays a link. */}}
-                  <details class="guide-toc-chapter"{{ if or (eq $page.Params.guideID $chapter) (eq $page.Params.guideGroup $chapter) }} open{{ end }}>
-                    <summary>{{ $link | safeHTML }}</summary>
-                    <ol>{{ range . }}<li><a href="{{ .url | relURL }}"{{ if eq $page.RelPermalink (.url | relURL) }} aria-current="page"{{ end }}>{{ .title }}</a></li>{{ end }}</ol>
-                  </details>
-                {{ else }}
-                  {{ $link | safeHTML }}
-                {{ end }}
-              </li>
-            {{ end }}
+            {{ if and (le .level 2) (not .parent) }}{{ partial "guide/contents-entry.html" (dict "entry" . "page" $page "navigation" $navigation) }}{{ end }}
           {{ end }}
         </ol>
       </nav>
@@ -30,7 +15,7 @@
   </aside>
   <div id="guide-reading" class="guide-reading" tabindex="0" role="region" aria-label="Guide section: {{ .Title }}">
     <article class="page guide-page">
-      <p class="guide-breadcrumb"><a href="{{ "docs/user-guide/" | relURL }}">User guide</a>{{ if eq .Params.guideLevel 3 }}{{ range where $navigation "id" $page.Params.guideGroup }} / <a href="{{ .url | relURL }}">{{ .title }}</a>{{ end }}{{ end }}</p>
+      <p class="guide-breadcrumb"><a href="{{ "docs/user-guide/" | relURL }}">User guide</a>{{ with .Params.guideParent }}{{ range where $navigation "id" . }} / <a href="{{ .url | relURL }}">{{ .title }}</a>{{ end }}{{ end }}{{ if eq .Params.guideLevel 3 }}{{ range where $navigation "id" $page.Params.guideGroup }} / <a href="{{ .url | relURL }}">{{ .title }}</a>{{ end }}{{ end }}</p>
       <h1{{ with .Params.guideID }} id="{{ . }}"{{ end }}>{{ .Title }}</h1>
       <p class="document-source">Development reference · <a href="https://github.com/runyte/runyte/blob/{{ .Params.sourceRef }}/{{ .Params.sourcePath }}{{ with .Params.guideID }}#{{ . }}{{ end }}">View source</a></p>
       {{ if eq .Params.guideLevel 1 }}
@@ -51,6 +36,7 @@
       {{ end }}
       {{ $content | safeHTML }}
       {{ $children := where (where $navigation "level" 3) "group" .Params.guideID }}
+      {{ with .Params.guideID }}{{ $children = $children | append (where (where $navigation "level" 2) "parent" .) }}{{ end }}
       {{ with $children }}
         <h2>In this section</h2>
         <ul class="guide-section-links">{{ range . }}<li><a href="{{ .url | relURL }}">{{ .title }}</a></li>{{ end }}</ul>

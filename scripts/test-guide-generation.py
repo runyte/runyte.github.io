@@ -52,6 +52,28 @@ class GuideGenerationTests(unittest.TestCase):
         )
         return destination
 
+    def test_an_indented_chapter_belongs_to_the_one_above_it(self):
+        spec = importlib.util.spec_from_file_location("import_docs", ROOT / "scripts/import-docs.py")
+        importer = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(importer)
+        repository = self.root / "editor"
+        guide = repository / "docs/user-guide"
+        guide.mkdir(parents=True)
+        (guide / "README.md").write_text("# Guide\n\n- [Keys](keys.md)\n  - [Modes](modes.md)\n- [Last](last.md)\n")
+        (guide / "keys.md").write_text("## Keys\n\n### Bind\nText.\n")
+        (guide / "modes.md").write_text("## Modes\n\n### Inherit\nText.\n")
+        (guide / "last.md").write_text("## Last\n\nText.\n")
+        subprocess.run(["git", "init", "-q", str(repository)], check=True)
+        subprocess.run(["git", "-C", str(repository), "add", "."], check=True)
+        subprocess.run(["git", "-C", str(repository), "-c", "user.name=Fixture", "-c", "user.email=fixture@example.com", "commit", "-qm", "Fixture"], check=True)
+        importer.import_docs(repository, self.root / "content/docs", self.resource.parent)
+        self.assertEqual(json.loads(self.resource.read_text())["parents"], {"Modes": "Keys"})
+        for name in ("single.html", "list.html"):
+            (self.root / "layouts/_default" / name).write_text('<p>parent: {{ .Params.guideParent }}.</p>')
+        output = self.build() / "docs/user-guide"
+        for page, parent in (("keys", ""), ("keys/bind", ""), ("modes", "keys"), ("modes/inherit", "keys"), ("last", "")):
+            self.assertIn(f"<p>parent: {parent}.</p>", (output / page / "index.html").read_text(), page)
+
     def test_chapter_import_keeps_routes_links_and_source_paths(self):
         spec = importlib.util.spec_from_file_location("import_docs", ROOT / "scripts/import-docs.py")
         importer = importlib.util.module_from_spec(spec)

@@ -1,0 +1,25 @@
+{{- /* One chapter of the contents, with its pages and then the chapters inside it. */ -}}
+{{- $entry := .entry -}}
+{{- $page := .page -}}
+{{- $navigation := .navigation -}}
+{{- $link := printf `<a href="%s"%s>%s</a>` ($entry.url | relURL) (cond (eq $page.RelPermalink ($entry.url | relURL)) ` aria-current="page"` "") (cond (eq $entry.level 1) "Introduction" ($entry.title | htmlEscape)) -}}
+{{- $sections := slice -}}
+{{- $parts := slice -}}
+{{- if $entry.id -}}
+  {{- $sections = where (where $navigation "level" 3) "group" $entry.id -}}
+  {{- $parts = where (where $navigation "level" 2) "parent" $entry.id -}}
+{{- end -}}
+<li>
+  {{- if or $sections $parts -}}
+    {{- /* The arrow folds the chapter; its title stays a link. */ -}}
+    <details class="guide-toc-chapter"{{ if in (slice $page.Params.guideID $page.Params.guideGroup $page.Params.guideParent) $entry.id }} open{{ end }}>
+      <summary>{{ $link | safeHTML }}</summary>
+      <ol>
+        {{- range $sections }}<li><a href="{{ .url | relURL }}"{{ if eq $page.RelPermalink (.url | relURL) }} aria-current="page"{{ end }}>{{ .title }}</a></li>{{ end -}}
+        {{- range $parts }}{{ partial "guide/contents-entry.html" (dict "entry" . "page" $page "navigation" $navigation) }}{{ end -}}
+      </ol>
+    </details>
+  {{- else -}}
+    {{ $link | safeHTML }}
+  {{- end -}}
+</li>
