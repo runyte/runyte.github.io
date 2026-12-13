@@ -1,0 +1,42 @@
+{{- /* Colours YAML blocks. Hugo's own highlighter takes commas, brackets and
+       comments for parts of keys and values, as in `{ action: pipe, arg: sort }`
+       and `preset: vim # Vim: the preset`. This reads what the documentation
+       uses: mappings, lists, flow collections over several lines, quoted and
+       plain values, and comments. Block scalars (`|` and `>`) are not known. */ -}}
+{{- $colors := dict "key" "#f92672" "string" "#e6db74" "value" "#ae81ff" "constant" "#66d9ef" "comment" "#a59f85" -}}
+{{- $depth := 0 -}}
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml">
+{{- range split .Inner "\n" -}}
+  {{- $rest := . -}}
+  <span style="display:flex;"><span>
+  {{- range seq (add (len .) 1) -}}
+    {{- if not $rest }}{{ break }}{{ end -}}
+    {{- $text := "" -}}
+    {{- $kind := "" -}}
+    {{- $plain := cond (gt $depth 0) `^([^\s,\[\]{}][^,\[\]{}]*?)(?:\s*:(?:[\s,\[\]{}]|$)|\s+#|\s*[,\[\]{}]|\s*$)` `^(\S.*?)(?:\s*:(?:\s|$)|\s+#|\s*$)` -}}
+    {{- with findRE `^\s+` $rest 1 -}}
+      {{- $text = index . 0 -}}
+    {{- else with findRE `^#.*` $rest 1 -}}
+      {{- $text = index . 0 -}}
+      {{- $kind = "comment" -}}
+    {{- else with findRE `^(?:"(?:[^"\\]|\\.)*"|'(?:[^']|'')*')` $rest 1 -}}
+      {{- $text = index . 0 -}}
+      {{- $kind = "string" -}}
+    {{- else with findRE `^(?:[\[{\]},]|[-:](?:\s|$))` $rest 1 -}}
+      {{- $text = index . 0 -}}
+      {{- if in "[{" $text }}{{ $depth = add $depth 1 }}{{ end -}}
+      {{- if in "]}" $text }}{{ $depth = math.Max 0 (sub $depth 1) }}{{ end -}}
+    {{- else with findRESubmatch $plain $rest 1 -}}
+      {{- $text = index (index . 0) 1 -}}
+      {{- $kind = cond (in (slice "null" "true" "false") $text) "constant" "value" -}}
+    {{- else -}}
+      {{- $text = $rest -}}
+    {{- end -}}
+    {{- $rest = strings.TrimPrefix $text $rest -}}
+    {{- if and (in (slice "string" "value" "constant") $kind) (findRE `^\s*:(?:[\s,\[\]{}]|$)` $rest 1) }}{{ $kind = "key" }}{{ end -}}
+    {{- with index $colors $kind }}<span style="color:{{ . | safeCSS }}">{{ $text }}</span>{{ else }}{{ $text }}{{ end -}}
+  {{- end -}}
+  {{ "\n" }}</span></span>
+{{- end -}}
+</code></pre></div>
+{{- /**/ -}}
