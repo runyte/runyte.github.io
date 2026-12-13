@@ -31,11 +31,20 @@ def import_docs(repository, destination, assets):
         parents = {}
         parent_title = None
         source_paths = {}
+        moved = []
         bodies = []
         for chapter in chapters:
             chapter_path = "docs/user-guide/" + chapter
-            chapter_body = (repository / chapter_path).read_text(encoding="utf-8").split("<!-- navigation -->")[0].rstrip()
+            chapter_body, _, footer = (repository / chapter_path).read_text(encoding="utf-8").partition("<!-- navigation -->")
+            chapter_body = chapter_body.rstrip()
             chapter_title = chapter_body.splitlines()[0][3:]
+            # A chapter lists the sections it no longer has after its navigation:
+            # `- <a id="old"></a>[Title](chapter.md#new)`. They had pages here,
+            # so their addresses lead to where each section is now. Indented
+            # entries were headings inside a page and never had an address.
+            for anchors, target in re.findall(r'^- ((?:<a id="[^"]+"></a>)+)\[.*\]\([^)#]*#([^)]+)\)$', footer, re.MULTILINE):
+                moved += [{"chapter": chapter_title, "id": anchor, "target": target}
+                          for anchor in re.findall(r'id="([^"]+)"', anchors)]
             source_paths[chapter_title] = chapter_path
             if chapter in nested:
                 parents[chapter_title] = parent_title
@@ -66,6 +75,7 @@ def import_docs(repository, destination, assets):
             "lastmod": git("log", "-1", "--format=%cI", "--", "docs/user-guide", "docs/user-guide.md"),
             "sourcePaths": source_paths,
             "parents": parents,
+            "moved": moved,
         }
         if filename == "user-guide.md":
             # Hugo splits this single source into pages on every rebuild.

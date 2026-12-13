@@ -105,6 +105,27 @@ class GuideGenerationTests(unittest.TestCase):
         self.assertIn('/docs/plugins.md', second)
         self.assertNotIn('/docs/user-guide/plugins.md', second)
 
+    def test_addresses_of_moved_sections_lead_to_them(self):
+        self.resource.write_text(json.dumps({
+            "body": (
+                "Introduction.\n\n## First\nOne.\n\n"
+                '<a id="old-name"></a>\n### New name\nRenamed.\n\n'
+                "## Second\nTwo.\n\n### Moved\nText.\n\n#### Inside\nMore.\n"
+            ),
+            "sourcePath": "docs/user-guide.md",
+            "sourceRef": "fixture",
+            "lastmod": "2026-09-27T00:00:00Z",
+            "moved": [
+                {"chapter": "First", "id": "moved", "target": "moved"},
+                {"chapter": "First", "id": "joined", "target": "inside"},
+            ],
+        }))
+        guide = self.build() / "docs/user-guide"
+        for former, target in (("old-name", "first/new-name"), ("moved", "second/moved"), ("joined", "second/moved")):
+            redirect = (guide / "first" / former / "index.html").read_text()
+            self.assertIn(f"/docs/user-guide/{target}/", redirect)
+            self.assertIn("refresh", redirect)
+
     def test_importer_accepts_the_pre_split_checkout(self):
         spec = importlib.util.spec_from_file_location("import_docs", ROOT / "scripts/import-docs.py")
         importer = importlib.util.module_from_spec(spec)

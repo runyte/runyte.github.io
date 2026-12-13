@@ -11,6 +11,8 @@
     {{ if le .level 2 }}{{ $kind = "section" }}{{ end }}
     {{/* The guide's first page is the documentation home: /docs/ and /help/ lead to it. */}}
     {{ $aliases := cond (eq $index 0) (slice "/docs/" "/help/") slice }}
+    {{ $url := .url }}
+    {{ range $former, $target := $guide.redirects }}{{ if eq $target $url }}{{ $aliases = $aliases | append $former }}{{ end }}{{ end }}
     {{ $.AddPage (dict "path" .path "kind" $kind "type" "guide" "title" .title "description" (printf "%s — Runyte user guide." .title) "aliases" $aliases "weight" $index "dates" (dict "lastmod" (time.AsTime $source.lastmod)) "params" $params "content" (dict "mediaType" "text/markdown" "value" (printf "%s\n\n%s" .body $guide.references))) }}
   {{ end }}
 {{ else }}

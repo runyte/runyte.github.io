@@ -101,11 +101,25 @@
 {{- end -}}
 {{- with $pendingLines }}{{ $lines = $lines | append . }}{{ end -}}
 {{- $sections = $sections | append (merge $current (dict "body" (delimit $lines "\n") "sourcePath" $sourcePath)) -}}
-{{- /* Each explicit anchor belongs to the page whose text now holds it. */ -}}
+{{- /* Each explicit anchor belongs to the page whose text now holds it. It may
+     have been the heading of a page of its own, so that address leads here too. */ -}}
+{{- $urls := slice -}}
+{{- range $sections }}{{ $urls = $urls | append .url }}{{ end -}}
+{{- $redirects := dict -}}
 {{- range $sections -}}
   {{- $url := .url -}}
+  {{- $chapter := .group -}}
   {{- range findRESubmatch `<a\s+id="([^"]+)"` .body -}}
     {{- $anchors = merge $anchors (dict (index . 1) $url) -}}
+    {{- $former := printf "/docs/user-guide/%s/%s/" $chapter (index . 1) -}}
+    {{- if and $chapter (not (in $urls $former)) }}{{ $redirects = merge $redirects (dict $former $url) }}{{ end -}}
   {{- end -}}
 {{- end -}}
-{{- return (dict "sections" $sections "anchors" $anchors "sources" $sources "references" (delimit $references "\n")) -}}
+{{- /* Sections that moved to another chapter. */ -}}
+{{- range $source.moved -}}
+  {{- $former := printf "/docs/user-guide/%s/%s/" (anchorize .chapter) .id -}}
+  {{- $url := index $anchors .target -}}
+  {{- if not $url }}{{ errorf "Moved guide section %s leads to the missing anchor %s" .id .target }}{{ end -}}
+  {{- if not (in $urls $former) }}{{ $redirects = merge $redirects (dict $former $url) }}{{ end -}}
+{{- end -}}
+{{- return (dict "sections" $sections "redirects" $redirects "anchors" $anchors "sources" $sources "references" (delimit $references "\n")) -}}
