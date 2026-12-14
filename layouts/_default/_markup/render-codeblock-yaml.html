@@ -2,11 +2,20 @@
        comments for parts of keys and values, as in `{ action: pipe, arg: sort }`
        and `preset: vim # Vim: the preset`. This reads what the documentation
        uses: mappings, lists, flow collections over several lines, quoted and
-       plain values, and comments. Block scalars (`|` and `>`) are not known. */ -}}
-{{- $colors := dict "key" "#f92672" "string" "#e6db74" "value" "#ae81ff" "constant" "#66d9ef" "comment" "#a59f85" -}}
+       plain values, and comments. Block scalars (`|` and `>`) are not known.
+
+       Keys of a mapping are either words with a fixed meaning, such as `bind`
+       and `steps`, or names that a person chooses, such as a mode and the keys
+       bound in it. The two get different colours. Which one it is depends on
+       where the key is, so $path holds the keys it is inside. */ -}}
+{{- $names := `^(?:keys/(?:bind(?:/[^/]+)?|rebind|macros|ui(?:/[^/]+)?|pointer)|modes|buffer-types)$` -}}
+{{- $path := slice -}}
+{{- $marks := slice -}}
+{{- $colors := dict "key" "#f92672" "name" "#a6e22e" "string" "#e6db74" "value" "#ae81ff" "constant" "#66d9ef" "comment" "#a59f85" -}}
 {{- $depth := 0 -}}
 <div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-yaml" data-lang="yaml">
 {{- range split .Inner "\n" -}}
+  {{- $line := . -}}
   {{- $rest := . -}}
   <span style="display:flex;"><span>
   {{- range seq (add (len .) 1) -}}
@@ -24,16 +33,34 @@
       {{- $kind = "string" -}}
     {{- else with findRE `^(?:[\[{\]},]|[-:](?:\s|$))` $rest 1 -}}
       {{- $text = index . 0 -}}
-      {{- if in "[{" $text }}{{ $depth = add $depth 1 }}{{ end -}}
-      {{- if in "]}" $text }}{{ $depth = math.Max 0 (sub $depth 1) }}{{ end -}}
+      {{- if in "[{" $text -}}
+        {{- $depth = add $depth 1 -}}
+        {{- $marks = $marks | append (len $path) -}}
+      {{- else if and (in "]}" $text) (gt $depth 0) -}}
+        {{- $depth = sub $depth 1 -}}
+        {{- $path = first (index $marks $depth) $path -}}
+        {{- $marks = first $depth $marks -}}
+      {{- end -}}
     {{- else with findRESubmatch $plain $rest 1 -}}
       {{- $text = index (index . 0) 1 -}}
       {{- $kind = cond (in (slice "null" "true" "false") $text) "constant" "value" -}}
     {{- else -}}
       {{- $text = $rest -}}
     {{- end -}}
+    {{- $column := sub (len $line) (len $rest) -}}
     {{- $rest = strings.TrimPrefix $text $rest -}}
-    {{- if and (in (slice "string" "value" "constant") $kind) (findRE `^\s*:(?:[\s,\[\]{}]|$)` $rest 1) }}{{ $kind = "key" }}{{ end -}}
+    {{- if and (in (slice "string" "value" "constant") $kind) (findRE `^\s*:(?:[\s,\[\]{}]|$)` $rest 1) -}}
+      {{- $parents := slice -}}
+      {{- if gt $depth 0 -}}
+        {{- $parents = first (index $marks (sub $depth 1)) $path -}}
+      {{- else -}}
+        {{- range $path }}{{ if lt .column $column }}{{ $parents = $parents | append . }}{{ end }}{{ end -}}
+      {{- end -}}
+      {{- $inside := slice -}}
+      {{- range $parents }}{{ $inside = $inside | append .text }}{{ end -}}
+      {{- $kind = cond (gt (len (findRE $names (delimit $inside "/") 1)) 0) "name" "key" -}}
+      {{- $path = $parents | append (dict "column" $column "text" $text) -}}
+    {{- end -}}
     {{- with index $colors $kind }}<span style="color:{{ . | safeCSS }}">{{ $text }}</span>{{ else }}{{ $text }}{{ end -}}
   {{- end -}}
   {{ "\n" }}</span></span>

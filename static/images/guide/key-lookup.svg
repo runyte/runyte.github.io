@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img" aria-labelledby="t d">
+<title id="t">Where Runyte looks for a key</title>
+<desc id="d">In a text file in Normal mode, with the Vim preset, Runyte looks for F9 in the mode vim-normal, then in vim-nav, then in modal-keys, where it finds open-navigator. It does not get to common.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#a0a0a0"/></marker></defs>
+<style>text{font-family:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;fill:#e4e4e4}.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}.s{font-size:13.5px;fill:#a0a0a0}.b{font-weight:600;fill:#f7f7f7;font-size:16px}.k{font-weight:600}.l{stroke:#a0a0a0;stroke-width:1.6;fill:none;marker-end:url(#a)}.j{stroke:#a0a0a0;stroke-width:1.6;fill:none}.d{stroke-dasharray:5 5}</style>
+<rect x=".5" y=".5" width="759" height="399" rx="12" fill="#131313" stroke="#262626"/>
+<text x="30" y="46" class="b">Where you are</text>
+<text x="330" y="46" class="b">Where Runyte looks for the key</text>
+<rect x="30" y="70" width="180" height="64" rx="10" fill="#1e1e1e" stroke="#3a3a3a"/>
+<text x="48" y="96" class="s">Buffer type</text><text x="48" y="118" class="k">Text</text>
+<rect x="30" y="150" width="180" height="64" rx="10" fill="#1e1e1e" stroke="#3a3a3a"/>
+<text x="48" y="176" class="s">Role</text><text x="48" y="198" class="k">Normal</text>
+<text x="30" y="261">You press</text><rect x="106" y="242" width="38" height="28" rx="6" fill="#2b2b2b" stroke="#5a5a5a"/><text x="125" y="261" text-anchor="middle" class="m k">F9</text>
+<path class="j" d="M210 182H232V102"/><path class="l" d="M210 102H328"/><text x="279" y="91" text-anchor="middle" class="s">give a mode</text>
+<rect x="330" y="76" width="400" height="52" rx="10" fill="#1e1e1e" stroke="#3a3a3a"/>
+<text x="350" y="108" class="b m">vim-normal</text>
+<text x="710" y="108" text-anchor="end" class="s">F9 is not here</text>
+<path class="l" d="M390 128V156"/><text x="406" y="147" class="s">inherits</text>
+<rect x="330" y="158" width="400" height="52" rx="10" fill="#1e1e1e" stroke="#3a3a3a"/>
+<text x="350" y="190" class="b m">vim-nav</text>
+<text x="710" y="190" text-anchor="end" class="s">not here either</text>
+<path class="l" d="M390 210V238"/><text x="406" y="229" class="s">inherits</text>
+<rect x="330" y="240" width="400" height="52" rx="10" fill="#2b2b2b" stroke="#f7f7f7" stroke-width="1.6"/>
+<text x="350" y="272" class="b m">modal-keys</text>
+<rect x="533" y="252" width="38" height="28" rx="6" fill="#3a3a3a" stroke="#8a8a8a"/><text x="552" y="271" text-anchor="middle" class="m k">F9</text><text x="710" y="271" text-anchor="end" class="m">open-navigator</text>
+<path class="l d" d="M390 292V320"/><text x="406" y="311" class="s">inherits</text>
+<rect x="330" y="322" width="400" height="52" rx="10" fill="#171717" stroke="#3a3a3a" stroke-dasharray="6 5"/>
+<text x="350" y="354" class="m s">common</text>
+<text x="710" y="354" text-anchor="end" class="s">not needed</text>
+</svg>

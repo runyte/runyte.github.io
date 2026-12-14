@@ -52,6 +52,29 @@ class GuideGenerationTests(unittest.TestCase):
         )
         return destination
 
+    def test_an_indented_chapter_belongs_to_the_one_above_it(self):
+        spec = importlib.util.spec_from_file_location("import_docs", ROOT / "scripts/import-docs.py")
+        importer = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(importer)
+        repository = self.root / "editor"
+        guide = repository / "docs/user-guide"
+        guide.mkdir(parents=True)
+        (guide / "README.md").write_text("# Guide\n\n- [Keys](keys.md)\n  - [Modes](modes.md)\n- [Last](last.md)\n")
+        (guide / "keys.md").write_text("## Keys\n\n### Bind\nText.\n")
+        (guide / "modes.md").write_text("## Modes\n\n### Inherit\nText.\n\n### Bind\nText.\n")
+        (guide / "last.md").write_text("## Last\n\nText.\n")
+        subprocess.run(["git", "init", "-q", str(repository)], check=True)
+        subprocess.run(["git", "-C", str(repository), "add", "."], check=True)
+        subprocess.run(["git", "-C", str(repository), "-c", "user.name=Fixture", "-c", "user.email=fixture@example.com", "commit", "-qm", "Fixture"], check=True)
+        importer.import_docs(repository, self.root / "content/docs", self.resource.parent)
+        self.assertEqual(json.loads(self.resource.read_text())["parents"], {"Modes": "Keys"})
+        for name in ("single.html", "list.html"):
+            (self.root / "layouts/_default" / name).write_text('<p>parent: {{ .Params.guideParent }}.</p>')
+        output = self.build() / "docs/user-guide"
+        for page, parent in (("keys", ""), ("keys/bind", ""), ("keys/modes", "keys"), ("keys/modes/inherit", "keys"),
+                             ("keys/modes/bind", "keys"), ("last", "")):
+            self.assertIn(f"<p>parent: {parent}.</p>", (output / page / "index.html").read_text(), page)
+
     def test_chapter_import_keeps_routes_links_and_source_paths(self):
         spec = importlib.util.spec_from_file_location("import_docs", ROOT / "scripts/import-docs.py")
         importer = importlib.util.module_from_spec(spec)
@@ -82,6 +105,45 @@ class GuideGenerationTests(unittest.TestCase):
         self.assertIn('docs/user-guide/second.md', second)
         self.assertIn('/docs/plugins.md', second)
         self.assertNotIn('/docs/user-guide/plugins.md', second)
+
+    def test_addresses_of_moved_sections_lead_to_them(self):
+        self.resource.write_text(json.dumps({
+            "body": (
+                "Introduction.\n\n## First\nOne.\n\n"
+                '<a id="old-name"></a>\n### New name\nRenamed.\n\n'
+                "## Second\nTwo.\n\n### Moved\nText.\n\n#### Inside\nMore.\n"
+            ),
+            "sourcePath": "docs/user-guide.md",
+            "sourceRef": "fixture",
+            "lastmod": "2026-09-27T00:00:00Z",
+            "moved": [
+                {"chapter": "First", "id": "moved", "target": "moved"},
+                {"chapter": "First", "id": "joined", "target": "inside"},
+            ],
+        }))
+        guide = self.build() / "docs/user-guide"
+        for former, target in (("old-name", "first/new-name"), ("moved", "second/moved"), ("joined", "second/moved")):
+            redirect = (guide / "first" / former / "index.html").read_text()
+            self.assertIn(f"/docs/user-guide/{target}/", redirect)
+            self.assertIn("refresh", redirect)
+
+    def test_a_renamed_chapter_keeps_its_former_addresses(self):
+        self.resource.write_text(json.dumps({
+            "body": (
+                'Introduction.\n\n## New title\n\n<a id="old-title"></a>\n\nOne.\n\n'
+                '### Page\nText.\n\n<a id="old-page"></a>\n### Renamed page\nText.\n\n'
+                '## Other\nTwo.\n'
+            ),
+            "sourcePath": "docs/user-guide.md",
+            "sourceRef": "fixture",
+            "lastmod": "2026-09-27T00:00:00Z",
+        }))
+        guide = self.build() / "docs/user-guide"
+        for former, target in (("old-title", "new-title"), ("old-title/page", "new-title/page"),
+                               ("old-title/old-page", "new-title/renamed-page")):
+            redirect = (guide / former / "index.html").read_text()
+            self.assertIn(f"/docs/user-guide/{target}/", redirect)
+            self.assertIn("refresh", redirect)
 
     def test_importer_accepts_the_pre_split_checkout(self):
         spec = importlib.util.spec_from_file_location("import_docs", ROOT / "scripts/import-docs.py")
