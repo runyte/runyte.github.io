@@ -61,7 +61,7 @@ class GuideGenerationTests(unittest.TestCase):
         guide.mkdir(parents=True)
         (guide / "README.md").write_text("# Guide\n\n- [Keys](keys.md)\n  - [Modes](modes.md)\n- [Last](last.md)\n")
         (guide / "keys.md").write_text("## Keys\n\n### Bind\nText.\n")
-        (guide / "modes.md").write_text("## Modes\n\n### Inherit\nText.\n")
+        (guide / "modes.md").write_text("## Modes\n\n### Inherit\nText.\n\n### Bind\nText.\n")
         (guide / "last.md").write_text("## Last\n\nText.\n")
         subprocess.run(["git", "init", "-q", str(repository)], check=True)
         subprocess.run(["git", "-C", str(repository), "add", "."], check=True)
@@ -71,7 +71,8 @@ class GuideGenerationTests(unittest.TestCase):
         for name in ("single.html", "list.html"):
             (self.root / "layouts/_default" / name).write_text('<p>parent: {{ .Params.guideParent }}.</p>')
         output = self.build() / "docs/user-guide"
-        for page, parent in (("keys", ""), ("keys/bind", ""), ("modes", "keys"), ("modes/inherit", "keys"), ("last", "")):
+        for page, parent in (("keys", ""), ("keys/bind", ""), ("keys/modes", "keys"), ("keys/modes/inherit", "keys"),
+                             ("keys/modes/bind", "keys"), ("last", "")):
             self.assertIn(f"<p>parent: {parent}.</p>", (output / page / "index.html").read_text(), page)
 
     def test_chapter_import_keeps_routes_links_and_source_paths(self):
@@ -123,6 +124,24 @@ class GuideGenerationTests(unittest.TestCase):
         guide = self.build() / "docs/user-guide"
         for former, target in (("old-name", "first/new-name"), ("moved", "second/moved"), ("joined", "second/moved")):
             redirect = (guide / "first" / former / "index.html").read_text()
+            self.assertIn(f"/docs/user-guide/{target}/", redirect)
+            self.assertIn("refresh", redirect)
+
+    def test_a_renamed_chapter_keeps_its_former_addresses(self):
+        self.resource.write_text(json.dumps({
+            "body": (
+                'Introduction.\n\n## New title\n\n<a id="old-title"></a>\n\nOne.\n\n'
+                '### Page\nText.\n\n<a id="old-page"></a>\n### Renamed page\nText.\n\n'
+                '## Other\nTwo.\n'
+            ),
+            "sourcePath": "docs/user-guide.md",
+            "sourceRef": "fixture",
+            "lastmod": "2026-09-27T00:00:00Z",
+        }))
+        guide = self.build() / "docs/user-guide"
+        for former, target in (("old-title", "new-title"), ("old-title/page", "new-title/page"),
+                               ("old-title/old-page", "new-title/renamed-page")):
+            redirect = (guide / former / "index.html").read_text()
             self.assertIn(f"/docs/user-guide/{target}/", redirect)
             self.assertIn("refresh", redirect)
 

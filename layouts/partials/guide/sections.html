@@ -10,7 +10,9 @@
 {{- $pendingLines := slice -}}
 {{- $parent := "" -}}
 {{- $group := "" -}}
-{{- $current := dict "id" "" "title" "User guide" "level" 1 "group" "" "parent" "" "path" "user-guide" "url" "/docs/user-guide/" -}}
+{{- $chapterPath := "" -}}
+{{- $routes := slice -}}
+{{- $current := dict "id" "" "title" "User guide" "level" 1 "group" "" "parent" "" "chapter" "" "path" "user-guide" "url" "/docs/user-guide/" -}}
 {{- $lines := slice -}}
 {{- $references := slice -}}
 {{- $fence := "" -}}
@@ -71,10 +73,18 @@
         {{- $parent = "" -}}
         {{- with index ($source.parents | default dict) $text }}{{ $parent = anchorize . }}{{ end -}}
         {{- with index $source.sourcePaths $text }}{{ $sourcePath = . }}{{ end -}}
+        {{- /* Its address is inside the parent's too: "basics" alone says little. */ -}}
+        {{- $chapterPath = cond (eq $parent "") $id (printf "%s/%s" $parent $id) -}}
       {{- end -}}
-      {{- $route := printf "user-guide/%s" $id -}}
-      {{- if and (eq $level 3) $group }}{{ $route = printf "user-guide/%s/%s" $group $id }}{{ end -}}
-      {{- $current = dict "id" $id "title" $text "level" $level "group" $group "parent" $parent "path" $route "url" (printf "/docs/%s/" $route) -}}
+      {{- $route := printf "user-guide/%s" (cond (eq $level 2) $chapterPath $id) -}}
+      {{- if and (eq $level 3) $group -}}
+        {{- /* Chapters inside another one number only the headings they repeat
+             themselves. The others keep the addresses they were published with. */ -}}
+        {{- $route = printf "user-guide/%s/%s" $chapterPath $baseID -}}
+        {{- if or $explicit (eq $parent "") (in $routes $route) }}{{ $route = printf "user-guide/%s/%s" $chapterPath $id }}{{ end -}}
+      {{- end -}}
+      {{- $routes = $routes | append $route -}}
+      {{- $current = dict "id" $id "title" $text "level" $level "group" $group "parent" $parent "chapter" $chapterPath "path" $route "url" (printf "/docs/%s/" $route) -}}
       {{- if and (eq $level 2) $source.sourcePaths -}}
         {{- $sources = merge $sources (dict $sourcePath $current.url) -}}
       {{- end -}}
@@ -108,11 +118,29 @@
 {{- $redirects := dict -}}
 {{- range $sections -}}
   {{- $url := .url -}}
-  {{- $chapter := .group -}}
+  {{- $chapter := .chapter -}}
   {{- range findRESubmatch `<a\s+id="([^"]+)"` .body -}}
     {{- $anchors = merge $anchors (dict (index . 1) $url) -}}
     {{- $former := printf "/docs/user-guide/%s/%s/" $chapter (index . 1) -}}
     {{- if and $chapter (not (in $urls $former)) }}{{ $redirects = merge $redirects (dict $former $url) }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- /* A chapter that got a new title keeps its former ID as the first thing under
+     its heading. The chapter and all its pages had addresses under that ID. This is for a
+     chapter that was not inside another one when it was published. */ -}}
+{{- range where $sections "level" 2 -}}
+  {{- $chapter := . -}}
+  {{- range findRESubmatch `^\s*<a\s+id="([^"]+)"` .body -}}
+    {{- $root := printf "/docs/user-guide/%s/" (index . 1) -}}
+    {{- range where $sections "group" $chapter.id -}}
+      {{- $former := strings.Replace .url $chapter.url $root 1 -}}
+      {{- if not (in $urls $former) }}{{ $redirects = merge $redirects (dict $former .url) }}{{ end -}}
+    {{- end -}}
+    {{- range $former, $url := $redirects -}}
+      {{- if strings.HasPrefix $former $chapter.url -}}
+        {{- $redirects = merge $redirects (dict (strings.Replace $former $chapter.url $root 1) $url) -}}
+      {{- end -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 {{- /* Sections that moved to another chapter. */ -}}
