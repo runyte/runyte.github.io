@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 560" width="940" height="560" role="img" aria-labelledby="t d">
 <title id="t">Roles and modes</title>
-<desc id="d">Runyte has four roles. In a text file with the Vim preset, Normal starts in the mode text-normal, Select in text-select, Insert in text-insert and Replace in text-replace. visual-line and visual-block have the role Select too, because they inherit text-select. text-normal inherits vim-normal, then vim-nav, then modal, then common. text-select inherits visual, which reaches vim-nav through more modes that are left out. text-insert and text-replace inherit text-typing, then typing, then common. The preset has many more modes.</desc>
+<desc id="d">Runyte has four roles. In a text file with the Vim preset, Normal starts in the mode text-normal, Select in text-select, Insert in text-insert and Replace in text-replace. visual-line and visual-block have the role Select too, because they inherit text-select. text-normal inherits vim-normal, then vim-nav, then modal, then common. text-select inherits visual, which reaches vim-nav through more tables that are left out. text-insert and text-replace inherit text-typing, then typing, then common. Modes are drawn bright, and the tables that are not modes dim. The preset has many more modes.</desc>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#a0a0a0"/></marker></defs>
 <style>text{font-family:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;fill:#e4e4e4}.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:14px}.s{font-size:13.5px;fill:#a0a0a0}.b{font-weight:600;fill:#f7f7f7;font-size:16px}.k{font-weight:600}.l{stroke:#a0a0a0;stroke-width:1.6;fill:none;marker-end:url(#a)}.j{stroke:#a0a0a0;stroke-width:1.6;fill:none}.r{stroke:#f7f7f7;stroke-width:2.2;fill:none}.d{stroke-dasharray:5 5;stroke-width:1.6}</style>
 <rect x=".5" y=".5" width="939" height="559" rx="12" fill="#131313" stroke="#262626"/>
@@ -8,8 +8,8 @@
 <rect x="272" y="24" width="644" height="466" rx="12" fill="#181818" stroke="#5a5a5a"/>
 <text x="44" y="54" class="b">Runyte</text>
 <text x="44" y="74" class="s">knows four roles</text>
-<text x="292" y="54" class="b">The Vim preset</text>
-<text x="292" y="74" class="s">declares the modes, which hold the keys</text>
+<text x="292" y="54" class="b">The tables, with the Vim preset</text>
+<text x="292" y="74" class="s">every table holds keys, and the bright ones are modes</text>
 <rect x="60" y="103" width="112" height="34" rx="8" fill="#2b2b2b" stroke="#f7f7f7"/>
 <text x="116" y="125" text-anchor="middle" class="k">Normal</text>
 <rect x="60" y="165" width="112" height="34" rx="8" fill="#2b2b2b" stroke="#f7f7f7"/>
@@ -70,8 +70,10 @@
 <text x="322" y="451" class="s">and many more modes, for directories, terminals, Git and so on</text>
 <path class="r" d="M28 521H64"/>
 <text x="74" y="526" class="s">where the role starts</text>
-<path class="r d" d="M252 521H288"/>
-<text x="298" y="526" class="s">the same role, because it inherits text-select</text>
-<path class="l" d="M680 521H716"/>
-<text x="728" y="526" class="s">inherits</text>
+<path class="r d" d="M228 521H264"/>
+<text x="274" y="526" class="s">the same role, because it inherits text-select</text>
+<rect x="600" y="512" width="28" height="18" rx="5" fill="#1e1e1e" stroke="#3a3a3a"/>
+<text x="638" y="526" class="s">a table, not a mode</text>
+<path class="l" d="M796 521H832"/>
+<text x="844" y="526" class="s">inherits</text>
 </svg>
