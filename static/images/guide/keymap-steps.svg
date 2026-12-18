@@ -1,30 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-labelledby="t d">
 <title id="t">From the preset to your keys</title>
-<desc id="d">The preset has Git status on Space g g. With leader Ctrl-x it becomes Ctrl-x g g. With Space g moved to Leader G it becomes Ctrl-x G g. Then bind adds your own keys.</desc>
+<desc id="d">Step 1, the preset runyte, has the Git status on Space g g. Step 2, the variables, with Leader: Ctrl-x, moves it to Ctrl-x g g. Step 3, key-tables, adds your own keys, such as Ctrl-p.</desc>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#a0a0a0"/></marker></defs>
-<style>text{font-family:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;fill:#e4e4e4}.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}.s{font-size:13.5px;fill:#a0a0a0}.c{font-size:12px;fill:#a0a0a0}.b{font-weight:600;fill:#f7f7f7;font-size:16px}.k{font-weight:600}.l{stroke:#a0a0a0;stroke-width:1.6;fill:none;marker-end:url(#a)}</style>
+<style>text{font-family:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;fill:#e4e4e4}.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}.s{font-size:13.5px;fill:#a0a0a0}.c{font-size:13.5px;fill:#a0a0a0}.b{font-weight:600;fill:#f7f7f7;font-size:16px}.k{font-weight:600}.l{stroke:#a0a0a0;stroke-width:1.6;fill:none;marker-end:url(#a)}</style>
 <rect x=".5" y=".5" width="759" height="249" rx="12" fill="#131313" stroke="#262626"/>
-<text x="107" y="44" text-anchor="middle" class="s">step 1</text>
-<rect x="30" y="58" width="154" height="76" rx="10" fill="#1e1e1e" stroke="#3a3a3a"/>
-<text x="107" y="90" text-anchor="middle" class="b m">preset</text><text x="107" y="114" text-anchor="middle" class="m c">runyte</text>
-<text x="107" y="172" text-anchor="middle" class="s">Git status is on</text>
-<rect x="55.5" y="184" width="103" height="30" rx="6" fill="#2b2b2b" stroke="#5a5a5a"/><text x="107" y="204" text-anchor="middle" class="m k">Space g g</text>
-<path class="l" d="M184 96H210"/>
-<text x="289" y="44" text-anchor="middle" class="s">step 2</text>
-<rect x="212" y="58" width="154" height="76" rx="10" fill="#1e1e1e" stroke="#3a3a3a"/>
-<text x="289" y="90" text-anchor="middle" class="b m">leader</text><text x="289" y="114" text-anchor="middle" class="m c">Ctrl-x</text>
-<text x="289" y="172" text-anchor="middle" class="s">Git status is on</text>
-<rect x="233.0" y="184" width="112" height="30" rx="6" fill="#2b2b2b" stroke="#5a5a5a"/><text x="289" y="204" text-anchor="middle" class="m k">Ctrl-x g g</text>
-<path class="l" d="M366 96H392"/>
-<text x="471" y="44" text-anchor="middle" class="s">step 3</text>
-<rect x="394" y="58" width="154" height="76" rx="10" fill="#1e1e1e" stroke="#3a3a3a"/>
-<text x="471" y="90" text-anchor="middle" class="b m">rebind</text><text x="471" y="114" text-anchor="middle" class="m c">Space g: Leader G</text>
-<text x="471" y="172" text-anchor="middle" class="s">Git status is on</text>
-<rect x="415.0" y="184" width="112" height="30" rx="6" fill="#2b2b2b" stroke="#5a5a5a"/><text x="471" y="204" text-anchor="middle" class="m k">Ctrl-x G g</text>
-<path class="l" d="M548 96H574"/>
-<text x="653" y="44" text-anchor="middle" class="s">step 4</text>
-<rect x="576" y="58" width="154" height="76" rx="10" fill="#1e1e1e" stroke="#3a3a3a"/>
-<text x="653" y="90" text-anchor="middle" class="b m">bind</text><text x="653" y="114" text-anchor="middle" class="m c">Ctrl-p: ...</text>
-<text x="653" y="172" text-anchor="middle" class="s">and you also have</text>
-<rect x="615.0" y="184" width="76" height="30" rx="6" fill="#2b2b2b" stroke="#5a5a5a"/><text x="653" y="204" text-anchor="middle" class="m k">Ctrl-p</text>
+<text x="136" y="44" text-anchor="middle" class="s">step 1</text>
+<rect x="59" y="58" width="154" height="76" rx="10" fill="#1e1e1e" stroke="#3a3a3a"/>
+<text x="136" y="90" text-anchor="middle" class="b m">preset</text><text x="136" y="114" text-anchor="middle" class="m c">runyte</text>
+<text x="136" y="172" text-anchor="middle" class="s">Git status is on</text>
+<rect x="84.5" y="184" width="103" height="30" rx="6" fill="#2b2b2b" stroke="#5a5a5a"/><text x="136" y="204" text-anchor="middle" class="m k">Space g g</text>
+<path class="l" d="M213 96H301"/>
+<text x="380" y="44" text-anchor="middle" class="s">step 2</text>
+<rect x="303" y="58" width="154" height="76" rx="10" fill="#1e1e1e" stroke="#3a3a3a"/>
+<text x="380" y="90" text-anchor="middle" class="b m">variables</text><text x="380" y="114" text-anchor="middle" class="m c">Leader: Ctrl-x</text>
+<text x="380" y="172" text-anchor="middle" class="s">Git status is on</text>
+<rect x="324" y="184" width="112" height="30" rx="6" fill="#2b2b2b" stroke="#5a5a5a"/><text x="380" y="204" text-anchor="middle" class="m k">Ctrl-x g g</text>
+<path class="l" d="M457 96H545"/>
+<text x="624" y="44" text-anchor="middle" class="s">step 3</text>
+<rect x="547" y="58" width="154" height="76" rx="10" fill="#1e1e1e" stroke="#3a3a3a"/>
+<text x="624" y="90" text-anchor="middle" class="b m">key-tables</text><text x="624" y="114" text-anchor="middle" class="m c">Ctrl-p: ...</text>
+<text x="624" y="172" text-anchor="middle" class="s">and you also have</text>
+<rect x="586" y="184" width="76" height="30" rx="6" fill="#2b2b2b" stroke="#5a5a5a"/><text x="624" y="204" text-anchor="middle" class="m k">Ctrl-p</text>
 </svg>

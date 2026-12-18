@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 868 884" width="868" height="884" role="img" aria-labelledby="t d">
+<title id="t">How the tables overlap</title>
+<desc id="d">The tables of the Runyte preset, with common on the left. modal, typing and the merge review's modes inherit common. text-normal, directory-normal, terminal-normal, the modes of ten more buffer types and git-lists inherit modal. text-select and markdown-normal inherit text-normal, and markdown-select inherits markdown-normal. Each other Select mode inherits its Normal mode. The nine Git lists inherit git-lists. text-typing and terminal-typing inherit typing. text-insert and text-replace inherit text-typing, and terminal-insert and terminal-replace inherit terminal-typing. Apart from this tree are list, which session-manager inherits, and the 38 control tables, such as context-actions, which inherits menu, which inherits navigation. Control tables belong to the editor and inherit only each other.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#a0a0a0"/></marker></defs>
+<style>text{font-family:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;fill:#e4e4e4}.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:14px}.s{font-size:13.5px;fill:#a0a0a0}.b{font-weight:600;fill:#f7f7f7;font-size:16px}.k{font-weight:600}.l{stroke:#a0a0a0;stroke-width:1.6;fill:none;marker-end:url(#a)}.j{stroke:#a0a0a0;stroke-width:1.6;fill:none}.w{fill:#1e1e1e;stroke:#3a3a3a}.x{fill:#2b2b2b;stroke:#f7f7f7}.o{fill:#131313;stroke:#5a5a5a;stroke-dasharray:6 5}</style>
+<rect x=".5" y=".5" width="867" height="883" rx="12" fill="#131313" stroke="#262626"/>
+<text x="28" y="44" class="b">How the tables of the Runyte preset overlap</text>
+<text x="28" y="66" class="s">Each table has the keys of the tables to its left that it points to, unless it has the key itself.</text>
+<rect x="28" y="92" width="80" height="34" rx="8" class="w"/>
+<text x="68" y="114" text-anchor="middle" class="m">common</text>
+<rect x="148" y="92" width="84" height="34" rx="8" class="w"/>
+<text x="190" y="114" text-anchor="middle" class="m">modal</text>
+<rect x="272" y="92" width="152" height="34" rx="8" class="x"/>
+<text x="348" y="114" text-anchor="middle" class="m">text-normal</text>
+<rect x="464" y="92" width="168" height="34" rx="8" class="x"/>
+<text x="548" y="114" text-anchor="middle" class="m">text-select</text>
+<rect x="464" y="136" width="168" height="34" rx="8" class="x"/>
+<text x="548" y="158" text-anchor="middle" class="m">markdown-normal</text>
+<rect x="672" y="136" width="168" height="34" rx="8" class="x"/>
+<text x="756" y="158" text-anchor="middle" class="m">markdown-select</text>
+<rect x="272" y="180" width="152" height="34" rx="8" class="x"/>
+<text x="348" y="202" text-anchor="middle" class="m">directory-normal</text>
+<rect x="464" y="180" width="168" height="34" rx="8" class="x"/>
+<text x="548" y="202" text-anchor="middle" class="m">directory-select</text>
+<rect x="272" y="224" width="152" height="34" rx="8" class="x"/>
+<text x="348" y="246" text-anchor="middle" class="m">terminal-normal</text>
+<rect x="464" y="224" width="168" height="34" rx="8" class="x"/>
+<text x="548" y="246" text-anchor="middle" class="m">terminal-select</text>
+<rect x="272" y="268" width="360" height="34" rx="8" class="o"/>
+<text x="290" y="290" class="m k">...</text>
+<text x="322" y="290" class="s">the modes of 10 more buffer types, such as diff</text>
+<rect x="272" y="312" width="152" height="34" rx="8" class="w"/>
+<text x="348" y="334" text-anchor="middle" class="m">git-lists</text>
+<rect x="464" y="312" width="168" height="34" rx="8" class="x"/>
+<text x="548" y="334" text-anchor="middle" class="m">git-status-normal</text>
+<rect x="672" y="312" width="168" height="34" rx="8" class="x"/>
+<text x="756" y="334" text-anchor="middle" class="m">git-status-select</text>
+<rect x="464" y="356" width="168" height="34" rx="8" class="o"/>
+<text x="482" y="378" class="m k">...</text>
+<text x="514" y="378" class="s">8 more Git lists</text>
+<rect x="148" y="416" width="84" height="34" rx="8" class="w"/>
+<text x="190" y="438" text-anchor="middle" class="m">typing</text>
+<rect x="272" y="416" width="152" height="34" rx="8" class="w"/>
+<text x="348" y="438" text-anchor="middle" class="m">text-typing</text>
+<rect x="464" y="416" width="168" height="34" rx="8" class="x"/>
+<text x="548" y="438" text-anchor="middle" class="m">text-insert</text>
+<rect x="464" y="460" width="168" height="34" rx="8" class="x"/>
+<text x="548" y="482" text-anchor="middle" class="m">text-replace</text>
+<rect x="272" y="504" width="152" height="34" rx="8" class="w"/>
+<text x="348" y="526" text-anchor="middle" class="m">terminal-typing</text>
+<rect x="464" y="504" width="168" height="34" rx="8" class="x"/>
+<text x="548" y="526" text-anchor="middle" class="m">terminal-insert</text>
+<rect x="464" y="548" width="168" height="34" rx="8" class="x"/>
+<text x="548" y="570" text-anchor="middle" class="m">terminal-replace</text>
+<rect x="148" y="608" width="232" height="34" rx="8" class="x"/>
+<text x="264" y="630" text-anchor="middle" class="m">git-merge-review-normal</text>
+<text x="396" y="630" class="s">and the other modes of a merge review</text>
+<path class="l" d="M148 109H110"/>
+<path class="j" d="M148 433H128V109"/>
+<path class="j" d="M148 625H128V109"/>
+<path class="l" d="M272 109H234"/>
+<path class="j" d="M272 197H252V109"/>
+<path class="j" d="M272 241H252V109"/>
+<path class="j" d="M272 285H252V109"/>
+<path class="j" d="M272 329H252V109"/>
+<path class="l" d="M464 109H426"/>
+<path class="j" d="M464 153H444V109"/>
+<path class="l" d="M672 153H634"/>
+<path class="l" d="M464 197H426"/>
+<path class="l" d="M464 241H426"/>
+<path class="l" d="M464 329H426"/>
+<path class="j" d="M464 373H444V329"/>
+<path class="l" d="M672 329H634"/>
+<path class="l" d="M272 433H234"/>
+<path class="j" d="M272 521H252V433"/>
+<path class="l" d="M464 433H426"/>
+<path class="j" d="M464 477H444V433"/>
+<path class="l" d="M464 521H426"/>
+<path class="j" d="M464 565H444V521"/>
+<rect x="24" y="668" width="820" height="136" rx="12" fill="#181818" stroke="#5a5a5a"/>
+<text x="44" y="696" class="b">Apart from this tree</text>
+<rect x="44" y="716" width="152" height="34" rx="8" class="w"/>
+<text x="120" y="738" text-anchor="middle" class="m">session-manager</text>
+<rect x="232" y="716" width="64" height="34" rx="8" class="w"/>
+<text x="264" y="738" text-anchor="middle" class="m">list</text>
+<path class="l" d="M196 733H230"/>
+<text x="44" y="776" class="s">the overlay lists, such as</text>
+<text x="44" y="794" class="s">the buffer list</text>
+<rect x="340" y="716" width="152" height="34" rx="8" class="w"/>
+<text x="416" y="738" text-anchor="middle" class="m">context-actions</text>
+<rect x="528" y="716" width="64" height="34" rx="8" class="w"/>
+<text x="560" y="738" text-anchor="middle" class="m">menu</text>
+<rect x="628" y="716" width="112" height="34" rx="8" class="w"/>
+<text x="684" y="738" text-anchor="middle" class="m">navigation</text>
+<path class="l" d="M492 733H526"/>
+<path class="l" d="M592 733H626"/>
+<text x="340" y="776" class="s">38 control tables of prompts, menus and other controls.</text>
+<text x="340" y="794" class="s">They belong to the editor and inherit only each other.</text>
+<rect x="28" y="823" width="28" height="18" rx="5" class="x"/>
+<text x="66" y="837" class="s">a mode</text>
+<rect x="150" y="823" width="28" height="18" rx="5" class="w"/>
+<text x="188" y="837" class="s">a table that is not a mode</text>
+<path class="l" d="M420 832H456"/>
+<text x="468" y="837" class="s">inherits</text>
+<text x="28" y="866" class="s">With the Vim preset, vim-nav, vim-normal and visual sit between modal and the modes.</text>
+</svg>

@@ -119,7 +119,7 @@ def pointer_sprite():
     return im.resize((60,80),Image.LANCZOS)
 POINTER=pointer_sprite()
 def logo(h,col):
-    """The shape in logo/runyte_logo.svg."""
+    """The shape in resources/logo/runyte_logo.svg."""
     P=[(35,0),(0,35),(25,60),(35,50),(20,35),(35,20),(50,35),(35,50),(45,60),(70,35)]
     k=h/60*4; im=Image.new("RGBA",(round(70*k)+4,h*4+4),col+(0,))
     ImageDraw.Draw(im).polygon([(x*k,y*k) for x,y in P],fill=col+(255,))

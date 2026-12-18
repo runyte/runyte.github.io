@@ -1,35 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 560" width="940" height="560" role="img" aria-labelledby="t d">
 <title id="t">Roles and modes</title>
-<desc id="d">Runyte has four roles. In a text file with the Vim preset, Normal starts in the mode vim-normal, Select in visual, Insert in insert and Replace in replace. visual-line and visual-block have the role Select too, because they inherit visual. vim-normal and visual inherit vim-nav, then modal-keys, then common. Modes are left out between visual and vim-nav. insert and replace inherit insert-keys, then common. The preset has many more modes.</desc>
+<desc id="d">Runyte has four roles. In a text file with the Vim preset, Normal starts in the mode text-normal, Select in text-select, Insert in text-insert and Replace in text-replace. visual-line and visual-block have the role Select too, because they inherit text-select. text-normal inherits vim-normal, then vim-nav, then modal, then common. text-select inherits visual, which reaches vim-nav through more tables that are left out. text-insert and text-replace inherit text-typing, then typing, then common. Modes are drawn bright, and the tables that are not modes dim. The preset has many more modes.</desc>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#a0a0a0"/></marker></defs>
 <style>text{font-family:Geist,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;fill:#e4e4e4}.m{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;font-size:14px}.s{font-size:13.5px;fill:#a0a0a0}.b{font-weight:600;fill:#f7f7f7;font-size:16px}.k{font-weight:600}.l{stroke:#a0a0a0;stroke-width:1.6;fill:none;marker-end:url(#a)}.j{stroke:#a0a0a0;stroke-width:1.6;fill:none}.r{stroke:#f7f7f7;stroke-width:2.2;fill:none}.d{stroke-dasharray:5 5;stroke-width:1.6}</style>
-<rect x=".5" y=".5" width="799" height="559" rx="12" fill="#131313" stroke="#262626"/>
+<rect x=".5" y=".5" width="939" height="559" rx="12" fill="#131313" stroke="#262626"/>
 <rect x="24" y="24" width="148" height="466" rx="12" fill="#181818" stroke="#5a5a5a"/>
-<rect x="272" y="24" width="504" height="466" rx="12" fill="#181818" stroke="#5a5a5a"/>
+<rect x="272" y="24" width="644" height="466" rx="12" fill="#181818" stroke="#5a5a5a"/>
 <text x="44" y="54" class="b">Runyte</text>
 <text x="44" y="74" class="s">knows four roles</text>
-<text x="292" y="54" class="b">The Vim preset</text>
-<text x="292" y="74" class="s">declares the modes, which hold the keys</text>
-<rect x="60" y="103.0" width="112" height="34" rx="8" fill="#2b2b2b" stroke="#f7f7f7"/>
+<text x="292" y="54" class="b">The tables, with the Vim preset</text>
+<text x="292" y="74" class="s">every table holds keys, and the bright ones are modes</text>
+<rect x="60" y="103" width="112" height="34" rx="8" fill="#2b2b2b" stroke="#f7f7f7"/>
 <text x="116" y="125" text-anchor="middle" class="k">Normal</text>
-<rect x="60" y="165.0" width="112" height="34" rx="8" fill="#2b2b2b" stroke="#f7f7f7"/>
+<rect x="60" y="165" width="112" height="34" rx="8" fill="#2b2b2b" stroke="#f7f7f7"/>
 <text x="116" y="187" text-anchor="middle" class="k">Select</text>
-<rect x="60" y="323.0" width="112" height="34" rx="8" fill="#2b2b2b" stroke="#f7f7f7"/>
+<rect x="60" y="323" width="112" height="34" rx="8" fill="#2b2b2b" stroke="#f7f7f7"/>
 <text x="116" y="345" text-anchor="middle" class="k">Insert</text>
-<rect x="60" y="371.0" width="112" height="34" rx="8" fill="#2b2b2b" stroke="#f7f7f7"/>
+<rect x="60" y="371" width="112" height="34" rx="8" fill="#2b2b2b" stroke="#f7f7f7"/>
 <text x="116" y="393" text-anchor="middle" class="k">Replace</text>
-<rect x="272" y="103.0" width="124" height="34" rx="8" fill="#2b2b2b" stroke="#f7f7f7"/>
-<text x="334.0" y="125" text-anchor="middle" class="m">vim-normal</text>
-<rect x="272" y="165.0" width="124" height="34" rx="8" fill="#2b2b2b" stroke="#f7f7f7"/>
-<text x="334.0" y="187" text-anchor="middle" class="m">visual</text>
-<rect x="272" y="213.0" width="124" height="34" rx="8" fill="#2b2b2b" stroke="#f7f7f7"/>
-<text x="334.0" y="235" text-anchor="middle" class="m">visual-line</text>
-<rect x="272" y="261.0" width="124" height="34" rx="8" fill="#2b2b2b" stroke="#f7f7f7"/>
-<text x="334.0" y="283" text-anchor="middle" class="m">visual-block</text>
-<rect x="272" y="323.0" width="124" height="34" rx="8" fill="#2b2b2b" stroke="#f7f7f7"/>
-<text x="334.0" y="345" text-anchor="middle" class="m">insert</text>
-<rect x="272" y="371.0" width="124" height="34" rx="8" fill="#2b2b2b" stroke="#f7f7f7"/>
-<text x="334.0" y="393" text-anchor="middle" class="m">replace</text>
+<rect x="272" y="103" width="128" height="34" rx="8" fill="#2b2b2b" stroke="#f7f7f7"/>
+<text x="336" y="125" text-anchor="middle" class="m">text-normal</text>
+<rect x="272" y="165" width="128" height="34" rx="8" fill="#2b2b2b" stroke="#f7f7f7"/>
+<text x="336" y="187" text-anchor="middle" class="m">text-select</text>
+<rect x="272" y="213" width="128" height="34" rx="8" fill="#2b2b2b" stroke="#f7f7f7"/>
+<text x="336" y="235" text-anchor="middle" class="m">visual-line</text>
+<rect x="272" y="261" width="128" height="34" rx="8" fill="#2b2b2b" stroke="#f7f7f7"/>
+<text x="336" y="283" text-anchor="middle" class="m">visual-block</text>
+<rect x="272" y="323" width="128" height="34" rx="8" fill="#2b2b2b" stroke="#f7f7f7"/>
+<text x="336" y="345" text-anchor="middle" class="m">text-insert</text>
+<rect x="272" y="371" width="128" height="34" rx="8" fill="#2b2b2b" stroke="#f7f7f7"/>
+<text x="336" y="393" text-anchor="middle" class="m">text-replace</text>
 <path class="r" d="M172 120H272"/>
 <path class="r" d="M172 182H272"/>
 <path class="r" d="M172 340H272"/>
@@ -37,32 +37,43 @@
 <path class="r d" d="M172 188C222 188 222 230 272 230"/>
 <path class="r d" d="M172 193C222 193 222 278 272 278"/>
 <text x="222" y="100" text-anchor="middle" class="s">in a text file</text>
-<rect x="444" y="103.0" width="82" height="34" rx="8" fill="#1e1e1e" stroke="#3a3a3a"/>
-<text x="485.0" y="125" text-anchor="middle" class="m">vim-nav</text>
-<rect x="562" y="103.0" width="104" height="34" rx="8" fill="#1e1e1e" stroke="#3a3a3a"/>
-<text x="614.0" y="125" text-anchor="middle" class="m">modal-keys</text>
-<rect x="700" y="103.0" width="62" height="34" rx="8" fill="#1e1e1e" stroke="#3a3a3a"/>
-<text x="731.0" y="125" text-anchor="middle" class="m">common</text>
-<rect x="562" y="323.0" width="104" height="34" rx="8" fill="#1e1e1e" stroke="#3a3a3a"/>
-<text x="614.0" y="345" text-anchor="middle" class="m">insert-keys</text>
-<path class="l" d="M396 120H442"/>
-<path class="l" d="M526 120H560"/>
-<path class="l" d="M666 120H698"/>
-<path class="l" d="M396 176H485V139"/>
-<rect x="424" y="166" width="32" height="20" rx="10" fill="#181818" stroke="#5a5a5a"/>
-<text x="440" y="179" text-anchor="middle" class="m s">...</text>
-<path class="l" d="M396 230H416V190H398"/>
-<path class="j" d="M396 278H416V190"/>
-<path class="l" d="M396 340H560"/>
-<path class="l" d="M396 388H614V359"/>
-<path class="l" d="M666 340H731V139"/>
-<rect x="272" y="426" width="490" height="40" rx="8" fill="#131313" stroke="#5a5a5a" stroke-dasharray="6 5"/>
+<rect x="436" y="103" width="112" height="34" rx="8" fill="#1e1e1e" stroke="#3a3a3a"/>
+<text x="492" y="125" text-anchor="middle" class="m">vim-normal</text>
+<rect x="584" y="103" width="84" height="34" rx="8" fill="#1e1e1e" stroke="#3a3a3a"/>
+<text x="626" y="125" text-anchor="middle" class="m">vim-nav</text>
+<rect x="704" y="103" width="72" height="34" rx="8" fill="#1e1e1e" stroke="#3a3a3a"/>
+<text x="740" y="125" text-anchor="middle" class="m">modal</text>
+<rect x="812" y="103" width="72" height="34" rx="8" fill="#1e1e1e" stroke="#3a3a3a"/>
+<text x="848" y="125" text-anchor="middle" class="m">common</text>
+<rect x="436" y="165" width="112" height="34" rx="8" fill="#1e1e1e" stroke="#3a3a3a"/>
+<text x="492" y="187" text-anchor="middle" class="m">visual</text>
+<rect x="436" y="323" width="112" height="34" rx="8" fill="#1e1e1e" stroke="#3a3a3a"/>
+<text x="492" y="345" text-anchor="middle" class="m">text-typing</text>
+<rect x="584" y="323" width="84" height="34" rx="8" fill="#1e1e1e" stroke="#3a3a3a"/>
+<text x="626" y="345" text-anchor="middle" class="m">typing</text>
+<path class="l" d="M400 120H434"/>
+<path class="l" d="M548 120H582"/>
+<path class="l" d="M668 120H702"/>
+<path class="l" d="M776 120H810"/>
+<path class="l" d="M400 182H434"/>
+<path class="l" d="M548 182H626V139"/>
+<rect x="571" y="172" width="32" height="20" rx="10" fill="#181818" stroke="#5a5a5a"/>
+<text x="587" y="185" text-anchor="middle" class="m s">...</text>
+<path class="l" d="M400 230H420V190H402"/>
+<path class="j" d="M400 278H420V190"/>
+<path class="l" d="M400 340H434"/>
+<path class="l" d="M400 388H492V359"/>
+<path class="l" d="M548 340H582"/>
+<path class="l" d="M668 340H848V139"/>
+<rect x="272" y="426" width="612" height="40" rx="8" fill="#131313" stroke="#5a5a5a" stroke-dasharray="6 5"/>
 <text x="290" y="451" class="m k">...</text>
 <text x="322" y="451" class="s">and many more modes, for directories, terminals, Git and so on</text>
 <path class="r" d="M28 521H64"/>
 <text x="74" y="526" class="s">where the role starts</text>
-<path class="r d" d="M252 521H288"/>
-<text x="298" y="526" class="s">the same role, because it inherits visual</text>
-<path class="l" d="M594 521H630"/>
-<text x="642" y="526" class="s">inherits</text>
+<path class="r d" d="M228 521H264"/>
+<text x="274" y="526" class="s">the same role, because it inherits text-select</text>
+<rect x="600" y="512" width="28" height="18" rx="5" fill="#1e1e1e" stroke="#3a3a3a"/>
+<text x="638" y="526" class="s">a table, not a mode</text>
+<path class="l" d="M796 521H832"/>
+<text x="844" y="526" class="s">inherits</text>
 </svg>
